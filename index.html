@@ -11,7 +11,7 @@
     <meta property="og:description" content="高校生のための職業図鑑・進路探究。1000職種を仕事内容、関連学問、学部・学科から探して比較できます。">
     <meta property="og:image" content="https://shinrovia.github.io/career-explorer/assets/job-map-logo.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="css/style.css?v=20261227-job-detail">
+    <link rel="stylesheet" href="css/style.css?v=20261227-compare">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#15223c">
@@ -357,10 +357,17 @@
                 </div>
                 <button class="icon-button" type="button" data-close="compareModal" aria-label="閉じる">×</button>
             </div>
-            <div class="compare-pickers" id="comparePickers"></div>
-            <div id="compareMessage" class="muted" role="status" aria-live="polite"></div>
-            <div id="compareInsights" class="compare-insights"></div>
-            <div class="compare-table-wrap" id="compareContent" role="region" aria-label="職業比較表" tabindex="0"></div>
+            <div class="compare-body" id="compareBody">
+                <div class="compare-intro">
+                    <p class="eyebrow">FIND YOUR NEXT STEP</p>
+                    <h3>違いを知る。可能性を広げる。</h3>
+                    <p>仕事内容や大学での学び、進路を見比べてみよう。</p>
+                </div>
+                <div class="compare-pickers" id="comparePickers"></div>
+                <div id="compareMessage" class="muted" role="status" aria-live="polite"></div>
+                <div id="compareInsights" class="compare-insights"></div>
+                <div class="compare-table-wrap" id="compareContent" role="region" aria-label="職業比較表" tabindex="0"></div>
+            </div>
         </div>
     </div>
     <script defer src="js/startup.js?v=20261222-01"></script>
@@ -368,9 +375,9 @@
     <script defer src="data/jobs-data.js?v=20261225-1000-webp"></script>
     <script defer src="data/job-readings.js?v=20261225-1000-webp"></script>
     <script defer src="js/diagnosis.js?v=20261223-interest-step3"></script>
-    <script defer src="js/compare.js?v=20261222-800"></script>
+    <script defer src="js/compare.js?v=20261227-compare"></script>
     <script defer src="data/academic-fields.js?v=20261225-1"></script>
     <script defer src="data/faculty-fields.js?v=20261226-1"></script>
-    <script defer src="js/app.js?v=20261227-job-detail"></script>
+    <script defer src="js/app.js?v=20261227-compare"></script>
 </body>
 </html>
