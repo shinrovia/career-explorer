@@ -64,7 +64,8 @@
    });
    return a;
   }
-  for(const item of links){const a=makeLink(item,true);menu.append(a);navItems.push([item.key,a]);}
+  const navOrder=[...links.filter(item=>item.key!=='career'),links.find(item=>item.key==='career')];
+  for(const item of navOrder){const a=makeLink(item,true);menu.append(a);navItems.push([item.key,a]);}
   nav.append(bar,menu);header.after(nav);
   function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));}
   toggle.addEventListener('click',()=>setOpen(!nav.classList.contains('is-open')));
