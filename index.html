@@ -11,7 +11,9 @@
     <meta property="og:description" content="高校生のための職業図鑑・進路探究。1000職種を仕事内容、関連学問、学部・学科から探して比較できます。">
     <meta property="og:image" content="https://shinrovia.github.io/career-explorer/assets/job-map-logo.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="css/style.css?v=20261227-compare">
+    <script src="js/theme.js?v=phase12"></script>
+    <link rel="stylesheet" href="css/style.css?v=phase12">
+    <link rel="stylesheet" href="css/theme.css?v=phase12">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#15223c">
@@ -27,6 +29,7 @@
                 </span>
             </button>
             <div class="topright">
+                <label class="theme-control"><select data-theme-select aria-label="画面の配色"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
                 <span class="count-badge" id="jobTotal">1000職種を掲載</span>
                 <button class="header-link" id="topCompare" type="button">
                     ☆ 気になる職業 
@@ -36,7 +39,7 @@
         </header>
         <main>
             <noscript>
-                <p class="startup-error">このサイトはJavaScriptが必要です。ZIPを展開し、index.htmlをSafariまたはChromeで開いてください。</p>
+                <p class="startup-error">検索・比較・興味診断にはJavaScriptが必要です。JavaScriptを使用しない場合も、下の個別ページ一覧から職業・学問・学部の情報を閲覧できます。</p>
             </noscript>
             <p id="startupError" class="startup-error hidden" role="alert">サイトの読み込みに失敗しました。ページを再読み込みしてください。プレビューの場合はZIPを展開し、index.htmlをSafariまたはChromeで開いてください。</p>
             <section class="entry" id="entryPage">
@@ -303,6 +306,7 @@
                 </div>
             </section>
         </main>
+        <nav class="static-directory-links" aria-label="個別ページ一覧"><a href="careers/">職業一覧</a><a href="academic/">学問一覧</a><a href="faculty/">学部・学科一覧</a></nav>
         <footer>SHINROVIA · 高校生のための進路探究サイト · 掲載情報は進路を考えるための参考です。募集要件・資格制度等は最新の公式情報を確認してください。</footer>
     </div>
     <div class="modal hidden" id="academicModal" role="dialog" aria-modal="true" aria-labelledby="academicTitle">
@@ -378,6 +382,6 @@
     <script defer src="js/compare.js?v=20261227-compare"></script>
     <script defer src="data/academic-fields.js?v=20261225-1"></script>
     <script defer src="data/faculty-fields.js?v=20261226-1"></script>
-    <script defer src="js/app.js?v=20261227-compare"></script>
+    <script defer src="js/app.js?v=phase12"></script>
 </body>
 </html>
