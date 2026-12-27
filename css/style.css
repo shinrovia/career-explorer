@@ -565,3 +565,80 @@
 
 /* Shared learning imagery */
 .study-image-frame{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#e7efff,#f6f9ff);width:100%}.study-image-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#315eab;font-size:42px}.study-image-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.study-image-frame img[hidden]{display:none}.study-image-detail{margin-top:24px;border-radius:16px}.study-detail-hero{overflow:hidden}.study-card .study-image-frame{flex:none}
+
+/* Occupation listing: only the existing star moves onto the image. */
+#explorePage .job-card > .card-star {
+  position:absolute; top:7px; left:7px; margin:0; z-index:2;
+}
+#explorePage .job-card > .card-star .star {
+  background:rgba(255,255,255,.94); border:1px solid #ffffff;
+  box-shadow:0 2px 8px #17203329;
+  min-width:38px; min-height:38px; border-radius:50%;
+}
+#explorePage .job-card > .card-star .star:hover,
+#explorePage .job-card > .card-star .star:focus-visible {background:#fff}
+@media(max-width:600px){
+  #explorePage .job-card > .card-star {top:5px;left:5px}
+  #explorePage .job-card > .card-star .star{min-width:36px;min-height:36px}
+}
+@media(orientation:landscape) and (max-width:959px){
+  #explorePage .job-card > .card-star{top:3px;left:3px}
+  #explorePage .job-card > .card-star .star{min-width:30px;min-height:30px;font-size:17px}
+}
+
+/* Job detail only. Uses the original category palette from categories.js.
+   Do not apply these rules to the study, diagnosis or comparison modals. */
+#jobModal .job-modal-panel{width:min(960px,100%);border-radius:24px;background:#fff}
+#jobModal .job-modal-header{padding:14px clamp(16px,3vw,30px);background:#fff}
+#jobModal .job-modal-scroll{padding:clamp(14px,3vw,30px);scrollbar-gutter:stable;overflow-x:hidden}
+#jobModal #detail .detail-hero{
+  display:flex;flex-direction:column;align-items:stretch;gap:clamp(14px,2.4vw,24px);
+  padding:clamp(18px,4vw,36px);background:var(--category-bg,#edf0f4);
+  border:0;border-radius:22px;overflow:hidden;
+}
+#jobModal #detail .detail-heading{min-width:0}
+#jobModal #detail .detail-category{
+  display:inline-block;background:#fff;color:var(--category-ink,#37404c);
+  margin:0 0 10px;border-radius:99px;padding:6px 12px;font-size:12px;
+}
+#jobModal #detail .detail-reading{color:var(--category-ink,#37404c);margin:0 0 4px;font-size:12px}
+#jobModal #detail .detail-title{color:var(--category-ink,#37404c);font-size:clamp(26px,4vw,42px);line-height:1.25;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+#jobModal #detail .detail-intro{font-size:clamp(14px,1.9vw,18px);line-height:1.75;color:var(--category-ink,#37404c);margin:12px 0 14px;overflow-wrap:anywhere}
+#jobModal #detail .detail-tags{gap:6px}
+#jobModal #detail .detail-tags .detail-tag{font-size:12px;padding:6px 10px;line-height:1.35;border-color:var(--category-color);background:var(--category-bg);color:var(--category-ink)}
+#jobModal #detail .detail-hero .career-image-slot{border-radius:16px;overflow:hidden;background:#fff}
+#jobModal #detail .detail-cover{width:100%;height:auto!important;aspect-ratio:16/9;max-height:none;object-fit:contain!important;object-position:center!important;padding:0;border-radius:16px;background:#fff!important;display:block}
+#jobModal #detail .detail-content{padding:0;margin-top:22px}
+#jobModal #detail .detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 18px;background:#f0f2f6;border-radius:14px}
+#jobModal #detail .detail-tabs button{min-height:46px;border-radius:11px;padding:9px 4px;font-size:clamp(12px,1.7vw,15px);line-height:1.3;overflow-wrap:anywhere;background:transparent;color:#526074}
+#jobModal #detail .detail-tabs button.active{background:var(--category-bg);color:var(--category-ink);box-shadow:inset 0 0 0 1px var(--category-color);font-weight:800}
+#jobModal #detail .detail-info{display:grid;gap:12px;line-height:1.85;color:#26374b;font-size:15px;min-width:0}
+#jobModal #detail .detail-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#jobModal #detail .detail-info .info-item{min-width:0;border:1px solid var(--category-bg);border-radius:16px;background:#f8f9fb;padding:clamp(14px,2.3vw,23px);overflow-wrap:anywhere}
+#jobModal #detail .detail-info .info-item > strong{display:block;width:fit-content;max-width:100%;color:var(--category-ink);background:var(--category-bg);border-left:3px solid var(--category-color);padding:5px 9px;border-radius:5px;margin:0 0 10px;font-size:14px;line-height:1.45}
+#jobModal #detail .detail-info .info-item p{margin:0;color:#35455b;line-height:1.85}
+#jobModal #detail .detail-info .source-note,#jobModal #detail .detail-info .inquiry-note,#jobModal #detail .detail-info .academic-original,#jobModal #detail .detail-info .school-study{background:var(--category-bg)}
+#jobModal #detail .school-course-chip{border-radius:99px;font-size:12px;min-height:38px;padding:7px 11px}
+#jobModal #detail .detail-action{display:flex;gap:10px;flex-wrap:wrap;padding:20px 0 8px;margin-top:16px;border-top:1px solid var(--line)}
+#jobModal #detail .detail-action button{flex:1 1 230px;min-width:0;min-height:50px;padding:12px;border-radius:13px;font-size:14px;color:var(--category-ink);background:var(--category-bg);border:1px solid var(--category-color)}
+#jobModal #detail .detail-action button.saved{background:var(--category-ink);border-color:var(--category-ink);color:#fff}
+#jobModal #detail .detail-action button.compare-action{background:var(--category-ink);border-color:var(--category-ink);color:#fff}
+#jobModal #detail .detail-action button:hover{filter:brightness(.96)}
+#jobModal #relatedJobs{margin-top:18px;padding-top:24px}
+#jobModal #relatedJobs h3{font-size:20px}
+#jobModal #relatedJobs .related-card{border-radius:14px}
+#jobModal #relatedJobs .related-group h4{font-size:15px;margin:14px 0 10px}
+@media(max-width:600px){
+  #jobModal .job-modal-panel{border-radius:18px}
+  #jobModal .job-modal-header{padding:10px 14px}
+  #jobModal .job-modal-scroll{padding:12px}
+  #jobModal #detail .detail-hero{padding:14px;border-radius:16px}
+  #jobModal #detail .detail-hero .career-image-slot,#jobModal #detail .detail-cover{border-radius:12px}
+  #jobModal #detail .detail-content{margin-top:14px}
+  #jobModal #detail .detail-tabs{margin-bottom:12px;gap:2px;padding:3px}
+  #jobModal #detail .detail-tabs button{min-height:42px;font-size:12px;padding:8px 2px}
+  #jobModal #detail .detail-info{font-size:14px;gap:10px}
+  #jobModal #detail .detail-overview-grid{grid-template-columns:1fr;gap:10px}
+  #jobModal #detail .detail-action{gap:8px}
+  #jobModal #detail .detail-action button{flex:1 1 100%}
+}
