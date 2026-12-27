@@ -60,3 +60,7 @@ python scripts/verify-pages.py
 
 ## Phase 08: PWA
 HTTPS上でホーム画面追加に対応。iOS/iPadOSはSafariの共有メニューから「ホーム画面に追加」。Android/Chromeはメニューのインストール機能を利用。基本画面・スクリプトを事前保存し、訪問済みページ・画像は上限付きで保存。未訪問ページはオフラインでは利用できない場合があります。更新時は sw.js のキャッシュバージョンを変更してください。実機確認は別途必要です。
+
+## Phase 09
+After regenerating HTML, run `python scripts/optimize-pages.py` then `python scripts/verify-pages.py` and `node scripts/verify-app.mjs`.
+Submit the project sitemap in Google Search Console. The project-level robots.txt is supplementary; crawlers use the origin-root robots.txt. Browser performance and PWA installation require testing on the deployed site.
