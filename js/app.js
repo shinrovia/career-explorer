@@ -405,12 +405,10 @@ $('schoolGroupSelect').addEventListener('change',e=>{state.schoolGroup=e.target.
 makeOptions();makeSchoolOptions();renderQuestions();saveFavorites();showPage('entry');
 // Deep links from static pages; all filters are validated against existing master options.
 const params=new URLSearchParams(location.search);
-if(params.get('page')==='learning'){studyMode=params.get('mode')==='faculty'?'faculty':'field';$('toLearning').click();}
+if(params.get('page')==='learning')$('toLearning').click();
 else if(params.get('page')==='diagnosis')showPage('diagnosis');
 else if(params.get('page')==='explore'||params.has('compare')){
- const field=params.get('field'),faculty=params.get('faculty'),group=params.get('schoolGroup'),course=params.get('schoolCourse');
- if(group&&Object.hasOwn(SCHOOL_COURSES,group)){state.schoolGroup=group;$('schoolGroupSelect').value=group;updateSchoolCourses();}
- if(course&&COURSE_GROUP.has(course)&&(!state.schoolGroup||COURSE_GROUP.get(course)===state.schoolGroup)){state.schoolCourse=course;state.schoolGroup=COURSE_GROUP.get(course);$('schoolGroupSelect').value=state.schoolGroup;updateSchoolCourses();$('schoolCourseSelect').value=course;}
+ const field=params.get('field'),faculty=params.get('faculty');
  if(field&&window.CAREER_ACADEMIC_FIELDS?.[field]){state.field=field;$('fieldSelect').value=field;}
  if(faculty&&window.CAREER_FACULTY_FIELDS?.[faculty]){state.faculty=faculty;$('facultySelect').value=faculty;}
  if(params.get('favorites')==='1'){state.favoriteOnly=true;$('onlyFavorites').checked=true;}
