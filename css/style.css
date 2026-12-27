@@ -815,3 +815,89 @@ body[data-site-section] .topbar .header-link {font-weight:700}
 /* The standalone header uses links rather than buttons. Override the legacy dark header link style. */
 :root[data-theme="dark"] body[data-site-section] .topbar a.brand {color:var(--ink)}
 :root[data-theme="dark"] body[data-site-section] .topbar a.header-link {color:var(--site-accent)}
+
+/* Phase 12a — interest questionnaire shares the visual system of learning and discovery. */
+#diagnosisPage {padding:clamp(12px,2vw,24px) 0 24px}
+#diagnosisPage .interest-shell {width:min(1200px,100%);gap:clamp(12px,1.8vw,20px)}
+#diagnosisPage .page-top {margin:0;align-items:center}
+body[data-site-section="interest"] #diagnosisPage .page-top h1 {color:var(--site-accent)}
+#diagnosisPage .interest-header {
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:center;gap:clamp(16px,3vw,32px);overflow:hidden;
+  padding:clamp(16px,3vw,28px);background:var(--site-tint);
+  border:0;border-radius:var(--ui-radius-card,20px);box-shadow:none;
+}
+#diagnosisPage .interest-header-copy {min-width:0}
+#diagnosisPage .interest-header h2 {font-size:clamp(23px,3vw,36px);letter-spacing:-.035em;line-height:1.3;color:var(--ink);margin:0 0 10px}
+#diagnosisPage .interest-header p {margin:0;font-size:15px;color:var(--sub);line-height:1.75}
+#diagnosisPage .interest-hero-image {width:min(100%,360px);aspect-ratio:16/9;overflow:hidden;border-radius:14px;justify-self:end}
+#diagnosisPage .interest-hero-image img {width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+#diagnosisPage .interest-guide {
+  gap:8px 16px;padding:2px 2px 0;background:none;color:var(--sub);
+  font-size:13px;line-height:1.6
+}
+#diagnosisPage .interest-guide>strong {color:var(--ink)}
+#diagnosisPage .interest-guide-scale span {background:transparent;border:0;padding:2px 0}
+#diagnosisPage .interest-guide-scale {gap:6px 14px}
+#diagnosisPage .question-grid {gap:var(--ui-gap,16px)}
+#diagnosisPage .interest-card {
+  padding:clamp(13px,1.6vw,20px);gap:13px;border:1px solid var(--line);
+  border-radius:var(--ui-radius-card,20px);background:var(--ui-panel);box-shadow:none;
+}
+#diagnosisPage .interest-card-title {gap:10px;color:var(--ink);font-size:15px;line-height:1.6;font-weight:650}
+#diagnosisPage .interest-number {background:var(--site-tint);color:var(--site-accent);font-weight:750;border-radius:9px;min-width:30px}
+#diagnosisPage .interest-options {gap:4px}
+#diagnosisPage .interest-option-face {
+  background:var(--theme-surface-f7f9fc);color:var(--ink);border:1px solid var(--line);
+  min-height:52px;border-radius:10px;box-shadow:none
+}
+#diagnosisPage .interest-option-face b {font-size:16px;font-weight:700}
+#diagnosisPage .interest-option-face small {font-size:10px;line-height:1.25;white-space:normal;text-align:center;overflow-wrap:anywhere}
+#diagnosisPage .interest-option input:checked + .interest-option-face {
+  background:var(--site-header,#2547ad);color:#fff;border-color:var(--site-header,#2547ad);box-shadow:none
+}
+#diagnosisPage .interest-option input:focus-visible + .interest-option-face {outline:3px solid var(--ui-focus,#315efb)}
+#diagnosisPage .interest-submit {border-radius:var(--ui-radius-card,20px);border-color:var(--line);box-shadow:0 -2px 12px #15223c0a;background:var(--ui-panel);gap:12px}
+#diagnosisPage .interest-progress-label {color:var(--ink);align-items:baseline}
+#diagnosisPage .interest-progress-track span {background:var(--site-header,#2547ad)}
+#diagnosisPage .interest-submit-button {background:var(--site-header,#2547ad);border-radius:var(--ui-radius-control,12px);min-height:46px;color:#fff}
+@media(min-width:1200px) {
+  #diagnosisPage .question-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  #diagnosisPage .interest-header {grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
+  #diagnosisPage .interest-hero-image {width:min(100%,480px);justify-self:start}
+  #diagnosisPage .interest-header h2 {font-size:23px}
+  #diagnosisPage .interest-header p {font-size:14px}
+  #diagnosisPage .interest-card {padding:14px;gap:10px}
+}
+@media(max-width:420px) {
+  #diagnosisPage .interest-header {padding:14px}
+  #diagnosisPage .interest-guide {font-size:12px;gap:4px}
+  #diagnosisPage .interest-guide-scale {gap:6px 10px}
+  #diagnosisPage .interest-card-title {font-size:14px}
+  #diagnosisPage .interest-options {gap:3px}
+  #diagnosisPage .interest-option-face small {font-size:10px}
+  #diagnosisPage .interest-submit {border-radius:14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+#diagnosisModal .diagnosis-modal {
+  width:min(960px,100%);border-radius:var(--ui-radius-card,20px);
+  padding:clamp(16px,3vw,30px);background:var(--ui-panel)
+}
+#diagnosisModal .modal-header {align-items:center}
+#diagnosisModal .modal-header h2 {font-size:clamp(23px,2.8vw,32px);letter-spacing:-.025em;color:var(--ink)}
+#diagnosisModal .icon-button {flex:none;min-width:44px;min-height:44px;color:var(--ink)}
+#diagnosisModal .interest-summary {
+  border-radius:var(--ui-radius-card,20px);background:var(--site-tint);
+  color:var(--site-accent);padding:clamp(16px,2.4vw,24px);font-size:clamp(15px,1.8vw,18px)
+}
+#diagnosisModal .interest-results {gap:var(--ui-gap,14px)}
+#diagnosisModal .interest-result {border-radius:16px;border-color:var(--line);padding:clamp(12px,2vw,18px);background:var(--ui-panel)}
+#diagnosisModal .interest-result-label {font-size:15px;line-height:1.5;color:var(--ink)}
+#diagnosisModal .interest-result p,#diagnosisModal .interest-result-label span {font-size:12px}
+#diagnosisModal .interest-meter span {background:var(--site-header,#2547ad)}
+#diagnosisModal .interest-career-card {border-radius:16px;box-shadow:none;padding:16px}
+#diagnosisModal .tag-suggestions button {min-height:40px;font-size:13px;font-weight:650;color:var(--site-accent);background:var(--site-tint)}
+#diagnosisModal #diagnosisOutput h3 {font-size:clamp(18px,2.3vw,23px);line-height:1.4;color:var(--ink)}
+#diagnosisModal [data-interest-reset] {margin-top:12px}
+@media(max-width:600px){#diagnosisModal .diagnosis-modal{border-radius:16px;padding:16px}}

@@ -155,12 +155,20 @@
             </section>
             <section class="page hidden" id="diagnosisPage" aria-labelledby="interestTitle">
                 <div class="interest-shell">
+                    <div class="page-top">
+                        <div>
+                            <h1 id="interestTitle">興味診断</h1>
+                        </div>
+                        <button class="text-btn" type="button" data-back>← 最初の画面へ</button>
+                    </div>
                     <div class="interest-header">
                         <div class="interest-header-copy">
-                            <h1 id="interestTitle">簡易興味診断</h1>
+                            <h2>自分の興味から、未来を探す。</h2>
                             <p>12の活動を読んで、今の自分の興味に近いものを選びましょう。</p>
                         </div>
-                        <button class="interest-back" type="button" data-back>← 最初の画面へ</button>
+                        <div class="interest-hero-image">
+                            <img src="assets/entry-interest.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+                        </div>
                     </div>
                     <div class="interest-guide">
                         <strong>回答の目安</strong>
@@ -347,7 +355,6 @@
         <div class="modal-panel diagnosis-modal">
             <div class="modal-header">
                 <div>
-                    <p class="eyebrow">YOUR INTERESTS</p>
                     <h2 id="diagnosisModalTitle">興味診断の結果</h2>
                 </div>
                 <button type="button" class="icon-button" data-close="diagnosisModal" aria-label="閉じる">×</button>
