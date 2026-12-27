@@ -7,3 +7,7 @@
 /* Home discovery cards: fixed landscape frame regardless of source image dimensions. */
 #entryPage .home-discovery-image{position:relative;display:block;width:100%;aspect-ratio:16/9;flex:none;min-height:0;overflow:hidden;background:var(--neutral-tag-bg)}
 #entryPage .home-discovery-grid .home-discovery-image>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:0}
+
+/* Subject, social challenge and story index images: reserve a consistent 16:9 frame. */
+.subject-grid .subject-card>.subject-card-image{position:relative;display:block;margin:0;padding:0;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--neutral-tag-bg)}
+.subject-grid .subject-card>.subject-card-image>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:0}
