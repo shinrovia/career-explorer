@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#15223c">
-<link rel="stylesheet" href="css/subjects.css?v=phase10d"><link rel="stylesheet" href="css/search.css?v=phase10a"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><script defer src="js/pwa.js"></script><meta property="og:site_name" content="SHINROVIA"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SHINROVIA", "url": "https://shinrovia.github.io/career-explorer/", "inLanguage": "ja"}</script><link rel="preconnect" href="https://noricp3.github.io"></head>
+<link rel="stylesheet" href="css/subjects.css?v=phase10g"><link rel="stylesheet" href="css/search.css?v=phase10a"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><script defer src="js/pwa.js"></script><meta property="og:site_name" content="SHINROVIA"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SHINROVIA", "url": "https://shinrovia.github.io/career-explorer/", "inLanguage": "ja"}</script><link rel="preconnect" href="https://noricp3.github.io"></head>
 <body>
     <div class="shell">
         <header class="topbar">
@@ -46,51 +46,63 @@
                 <div class="entry-panel">
                     <h1>未来の選択肢を、広げよう。</h1>
                     <p class="lead">1,000の職業と大学の学びから、自分らしい進路を見つける。</p>
-                    <h2 class="home-section-title">自分に合った探し方</h2><div class="entry-grid">
-                        <button type="button" class="entry-option blue" id="toDiagnosis">
-                            <span class="entry-art" aria-hidden="true">
-                                <img src="assets/entry-interest.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
-                            </span>
-                            <span class="entry-copy">
-                                <span class="mini-symbol">?</span>
-                                <strong>まだ、どんな仕事に興味があるかわからない</strong>
-                                <small>12問に答えて、自分の興味を職業探しのヒントにしよう。</small>
-                                <span class="entry-cta">
-                                    興味診断から探す 
-                                    <span>↗</span>
-                                </span>
+                    <h2 class="home-section-title">自分に合った探し方</h2>
+                    <div class="entry-grid home-card-grid">
+                        <button type="button" id="toDiagnosis" class="home-card home-card--interest">
+                            <span class="home-card-image"><img src="assets/entry-interest.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>興味診断から探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">どんな仕事に興味があるかまだわからない人へ。12問で自分の興味を整理しよう。</span>
                             </span>
                         </button>
-                        <button type="button" class="entry-option learning" id="toLearning">
-                            <span class="entry-art" aria-hidden="true">
-                                <img src="assets/entry-learning.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
-                            </span>
-                            <span class="entry-copy">
-                                <span class="mini-symbol">◇</span>
-                                <strong>大学で学びたいことから考えたい</strong>
-                                <small>学問・学部を選び、関連する職業を見つけよう。</small>
-                                <span class="entry-cta">
-                                    学びから探す 
-                                    <span>↗</span>
-                                </span>
+                        <button type="button" id="toLearning" class="home-card home-card--learning">
+                            <span class="home-card-image"><img src="assets/entry-learning.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>学びから探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">大学で学びたいことから考えたい人へ。学問・学部から関連する職業を見つけよう。</span>
                             </span>
                         </button>
-                        <button type="button" class="entry-option green" id="toExplore">
-                            <span class="entry-art" aria-hidden="true">
-                                <img src="assets/entry-career.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
-                            </span>
-                            <span class="entry-copy">
-                                <span class="mini-symbol">⌕</span>
-                                <strong>気になる仕事・分野が少しでもある</strong>
-                                <small>職業名・カテゴリ・学問・検索タグから自由に探せます。</small>
-                                <span class="entry-cta">
-                                    職業を探す 
-                                    <span>↗</span>
-                                </span>
+                        <button type="button" id="toExplore" class="home-card home-card--career">
+                            <span class="home-card-image"><img src="assets/entry-career.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>職業を探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">気になる仕事・分野がある人へ。職業名・カテゴリ・学問・検索タグから自由に探そう。</span>
                             </span>
                         </button>
                     </div>
-                    <h2 class="home-section-title">視野を広げる</h2><p class="home-section-lead">授業や社会、身近な世界から、新しい仕事に出会う。</p><div class="home-discovery-grid"><a class="subject-entry" href="subjects/"><div class="home-discovery-image"><img src="assets/subject-images/entry.webp" onerror="this.onerror=null;this.src='assets/entry-learning.webp'" alt="" loading="lazy" decoding="async"></div><span><small>DISCOVER YOUR FUTURE</small><strong>教科から探す</strong><span>好きな授業の、その先へ。 →</span></span></a><a class="subject-entry" href="challenges/"><div class="home-discovery-image"><img src="assets/challenge-images/entry.webp" alt="" loading="lazy" decoding="async"></div><span><small>EXPLORE SOCIAL ISSUES</small><strong>社会課題から探す</strong><span>変えたい社会から、未来の仕事を考える。 →</span></span></a><a class="subject-entry" href="discover/"><div class="home-discovery-image"><img src="assets/discovery-images/entry.webp" alt="" loading="lazy" decoding="async"></div><span><small>DISCOVER SOMETHING NEW</small><strong>知らない職業に出会う</strong><span>偶然の出会いから、未来を広げる。 →</span></span></a><a class="subject-entry" href="stories/"><div class="home-discovery-image"><img src="assets/story-images/entry.webp" alt="" loading="lazy" decoding="async"></div><span><small>CAREER STORIES</small><strong>社会を支える職業の特集</strong><span>身近なものを支える仕事を知る。 →</span></span></a></div><p class="entry-foot">職業を選び、「☆ 気になる職業」に登録すると、最大3職種を比較できます。</p>
+                    <h2 class="home-section-title">視野を広げる</h2>
+                    <p class="home-section-lead">授業や社会、身近な世界から、新しい仕事に出会う。</p>
+                    <div class="home-discovery-grid home-card-grid">
+                        <a href="subjects/" class="home-card home-card--subject">
+                            <span class="home-card-image"><img src="assets/subject-images/entry.webp" onerror="this.onerror=null;this.src='assets/entry-learning.webp'" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>教科から探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">好きな授業の、その先へ。</span>
+                            </span>
+                        </a>
+                        <a href="challenges/" class="home-card home-card--challenge">
+                            <span class="home-card-image"><img src="assets/challenge-images/entry.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>社会課題から探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">変えたい社会から、未来の仕事を考える。</span>
+                            </span>
+                        </a>
+                        <a href="discover/" class="home-card home-card--discover">
+                            <span class="home-card-image"><img src="assets/discovery-images/entry.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>知らない職業に出会う</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">偶然の出会いから、未来を広げる。</span>
+                            </span>
+                        </a>
+                        <a href="stories/" class="home-card home-card--story">
+                            <span class="home-card-image"><img src="assets/story-images/entry.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>社会を支える職業の特集</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">身近なものを支える仕事を知る。</span>
+                            </span>
+                        </a>
+                    </div>
+                    <p class="entry-foot">職業を選び、「☆ 気になる職業」に登録すると、最大3職種を比較できます。</p>
                 </div>
             </section>
             <section class="page hidden" id="learningPage" aria-labelledby="learningTitle">
