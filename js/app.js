@@ -1,5 +1,8 @@
 'use strict';
 const JOBS=Array.isArray(window.CAREER_JOBS)?window.CAREER_JOBS:[];
+// Replace only the legacy placeholder; preserve all current job records.
+const LEGACY_OVERVIEW='job tag掲載職業。仕事内容はjob tagの職業詳細で確認する。';
+JOBS.forEach(j=>{if(String(j.overview||'').trim()===LEGACY_OVERVIEW){const text=[j.workDescription,j.intro].find(v=>typeof v==='string'&&v.trim()&&!v.includes('job tag'));if(text)j.overview=text.trim();}});
 const BY_ID=new Map(JOBS.map(j=>[j.id,j]));
 const SCHOOL_COURSES=window.CAREER_SCHOOL_COURSES||{};
 const TRACKS=window.CAREER_TRACKS;
@@ -154,7 +157,7 @@ function renderDetail(){
    (j.sourceUrl?`<div class="info-item"><a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">参照元のページを開く ↗</a></div>`:'');
  const overviewText=j.overview||j.workDescription;
  const overview=
-   (overviewText&&overviewText!==j.intro?line('仕事の概要',overviewText):'')+
+   (overviewText?line('仕事の概要',overviewText):'')+
    '<div class="detail-overview-grid">'+
    (j.socialRole?line('社会での役割',j.socialRole):'')+
    (j.requiredSkills?line('求められる力',j.requiredSkills):'')+
@@ -288,6 +291,11 @@ function selectJob(id,fromRelated=false){
  $('jobModalScroll').scrollTop=0;
  if($('jobModal').classList.contains('hidden'))openModal('jobModal');
  else $('jobModal').querySelector('[data-close]').focus({preventScroll:true});
+ resetJobModalScroll(id);
+}
+function resetJobModalScroll(id){
+ const reset=()=>{if(state.selected!==id||$('jobModal').classList.contains('hidden'))return;[$('jobModal'),$('jobModal').querySelector('.modal-panel'),$('jobModalScroll')].forEach(el=>{if(el)el.scrollTop=0;});};
+ reset();requestAnimationFrame(()=>{reset();requestAnimationFrame(reset);});
 }
 const modalStack=[];
 function syncModals(){
@@ -373,7 +381,7 @@ function boot(){
  if(!JOBS.length)throw new Error('職業データが読み込まれていません。');
  $('previousJob').addEventListener('click',()=>{
  const id=detailTrail.pop();if(!id)return;
- state.selected=id;state.tab='overview';renderDetail();renderRelated(BY_ID.get(id));$('previousJob').hidden=!detailTrail.length;$('jobModalScroll').scrollTop=0;$('jobModal').querySelector('[data-close]').focus({preventScroll:true});
+ state.selected=id;state.tab='overview';renderDetail();renderRelated(BY_ID.get(id));$('previousJob').hidden=!detailTrail.length;$('jobModalScroll').scrollTop=0;$('jobModal').querySelector('[data-close]').focus({preventScroll:true});resetJobModalScroll(id);
 });
 $('relatedJobs').addEventListener('click',e=>{const b=e.target.closest('[data-related-job]');if(b)selectJob(b.dataset.relatedJob,true)});
 
