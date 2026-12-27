@@ -35,3 +35,18 @@
 @media(max-width:380px){.individual-related{grid-template-columns:1fr}.individual-directory{columns:1}.individual-actions>*{flex:1 1 auto}}
 
 .individual-image-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;min-width:0}.individual-hero .individual-image-frame img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;display:block;border-radius:0}.individual-related img{height:auto;object-fit:cover}
+
+/* Phase 12: align standalone detail pages with the modal visual language. */
+.individual-main .individual-hero {border-radius:var(--ui-radius-card,20px)}
+.individual-main .individual-hero h1 {font-weight:800;line-height:1.3}
+.individual-main .individual-hero p {line-height:1.8}
+.individual-main .individual-item {border-radius:var(--ui-radius-card,20px);background:var(--ui-panel,var(--theme-surface-ffffff));box-shadow:none}
+.individual-main .individual-item h3 {font-size:15px;line-height:1.5}
+.individual-main .individual-section {padding-top:clamp(28px,4vw,48px)}
+.individual-main .individual-section h2 {font-weight:750}
+.individual-main .individual-related {gap:var(--ui-gap,16px)}
+.individual-main .individual-related a {border-radius:16px;box-shadow:none}
+.individual-main .individual-actions button,.individual-main .individual-actions a,.individual-main .individual-cta {border-radius:var(--ui-radius-control,12px)}
+.individual-main .individual-nav {gap:8px 16px}
+.individual-main .individual-nav a {display:inline-flex;align-items:center;min-height:44px}
+.individual-main a:focus-visible,.individual-main button:focus-visible {outline:3px solid var(--ui-focus,#315efb);outline-offset:2px}

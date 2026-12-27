@@ -38,3 +38,39 @@
 @media(max-width:700px){#entryPage .entry-grid.home-card-grid,#entryPage .home-discovery-grid.home-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#entryPage .home-card{border-radius:18px}#entryPage .home-card-body{padding:12px;gap:6px}#entryPage .home-card-description{font-size:13px}}
 @media(max-width:480px){#entryPage .entry-grid.home-card-grid,#entryPage .home-discovery-grid.home-card-grid{grid-template-columns:minmax(0,1fr)}#entryPage .home-card-body{padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){#entryPage .home-card{transition:none}#entryPage .home-card:hover{transform:none}}
+
+/* Phase 12: photo-first home and discovery pages. Same seven images and routes. */
+#entryPage {padding:clamp(20px,4vw,52px) 0 32px}
+#entryPage .entry-panel {padding:clamp(8px,2vw,28px);max-width:1240px}
+#entryPage h1 {font-size:clamp(32px,4.6vw,58px);line-height:1.22;letter-spacing:-.045em;margin-bottom:14px}
+#entryPage .lead {max-width:40em;line-height:1.75;color:var(--sub);margin:0 auto clamp(30px,4vw,54px)}
+#entryPage .home-section-title {font-size:clamp(23px,2.6vw,32px);line-height:1.35;margin:clamp(30px,4vw,48px) 0 16px}
+#entryPage .home-section-lead {font-size:14px;line-height:1.65;margin:-6px 0 18px}
+#entryPage .home-card-grid {gap:clamp(12px,2vw,22px)}
+#entryPage .home-card {
+  background:var(--ui-panel,var(--theme-surface-ffffff));border:1px solid var(--line);
+  border-radius:var(--ui-radius-card,20px);box-shadow:none;
+  transition:border-color .18s,transform .18s;
+}
+#entryPage .home-card-body {border-top:0;padding:clamp(15px,2vw,24px);gap:8px}
+#entryPage .home-card-title {align-items:center;gap:8px;font-size:clamp(17px,1.7vw,23px);line-height:1.4;color:var(--home-accent)}
+#entryPage .home-card-title strong {font-weight:750;overflow-wrap:anywhere}
+#entryPage .home-card-arrow {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--home-bg);font-size:19px}
+#entryPage .home-card-description {font-size:14px;line-height:1.7}
+#entryPage .entry-foot {color:var(--sub);line-height:1.7;font-size:12px;margin:24px 0 0}
+:root[data-theme="dark"] #entryPage .home-card {background:var(--ui-panel,var(--theme-surface-ffffff));box-shadow:none}
+@media(hover:hover){#entryPage .home-card:hover{transform:translateY(-2px);border-color:var(--home-accent);box-shadow:none}}
+.exploration-main .exploration-banner {border-radius:var(--ui-radius-card,20px);box-shadow:none}
+.exploration-main .subject-grid {gap:var(--ui-gap,16px)}
+.exploration-main .subject-card {border-radius:var(--ui-radius-card,20px);box-shadow:none}
+.exploration-main .subject-card div {padding:clamp(14px,2vw,22px)}
+.exploration-main .subject-card h2 {font-weight:750;line-height:1.4}
+.exploration-main .subject-card p {line-height:1.75}
+.exploration-main .subject-card div:after {color:var(--site-accent);font-weight:700}
+@media(hover:hover){.exploration-main .subject-card:hover{transform:translateY(-2px);box-shadow:none;border-color:var(--site-accent)}}
+@media(max-width:700px){
+ #entryPage .home-card-body{padding:14px}
+ #entryPage .home-card-description{font-size:13px}
+ #entryPage .home-card-arrow{width:28px;height:28px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#entryPage .home-card:hover,.exploration-main .subject-card:hover{transform:none}}

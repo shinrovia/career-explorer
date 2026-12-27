@@ -2,3 +2,10 @@
 
 /* The home search belongs after all exploration cards. */
 #entryPage .global-search{margin:32px auto 0;padding:0;text-align:left}
+
+/* Phase 12: home-only search, visually integrated with the seven discovery cards. */
+#entryPage .global-search {max-width:760px;margin:clamp(32px,5vw,60px) auto 12px;padding:0}
+#entryPage .global-search label {font-size:16px;margin-bottom:10px;color:var(--ink)}
+#entryPage .global-search input {background:var(--ui-panel,var(--theme-surface-ffffff));border-color:var(--line);min-height:48px;font-size:16px;color:var(--ink)}
+#entryPage .global-search button {min-height:48px;background:#2463b5;color:#fff;border-color:#2463b5}
+#entryPage .global-search [role=listbox] {background:var(--ui-panel,var(--theme-surface-ffffff));border-color:var(--line)}
