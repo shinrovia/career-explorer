@@ -26,23 +26,23 @@ function openCompare(){
  }
  state.compare=state.compare.filter(id=>state.favorites.includes(id)).slice(0,3);
  for(const id of state.favorites)if(state.compare.length<3&&!state.compare.includes(id))state.compare.push(id);
- renderCompare();openModal('compareModal');
+ renderCompare();openModal('compareModal');$('compareContent').scrollTop=0;$('compareContent').scrollLeft=0;$('compareBody').scrollTop=0;
 }
 function renderCompare(){
- const opts='<option value="">選択しない</option>'+state.favorites.map(id=>`<option value="${esc(id)}">${esc(id)} ${esc(BY_ID.get(id)?.name||'')}</option>`).join('');
+ const opts='<option value="">選択しない</option>'+state.favorites.map(id=>`<option value="${esc(id)}">${esc(BY_ID.get(id)?.name||'')}</option>`).join('');
  $('comparePickers').innerHTML=[0,1,2].map(i=>`<label class="field">比較する職業 ${i+1}<select data-compare="${i}" aria-label="比較する職業 ${i+1}">${opts}</select></label>`).join('');
  document.querySelectorAll('[data-compare]').forEach(select=>{select.value=state.compare[Number(select.dataset.compare)]||''});
  const chosen=state.compare.filter(Boolean), unique=[...new Set(chosen)];
  if(unique.length!==chosen.length){$('compareMessage').textContent='同じ職業は複数選べません。選び直してください。';$('compareInsights').innerHTML='';$('compareContent').innerHTML='';return}
  if(unique.length<2){$('compareMessage').textContent='2職種以上選択してください。';$('compareInsights').innerHTML='';$('compareContent').innerHTML='';return}
  const jobs=unique.map(id=>BY_ID.get(id)).filter(Boolean);
- $('compareMessage').textContent=`${jobs.length}職種を比較中。緑色の項目は2職種以上で共通する分類・タグです。`; 
+ $('compareMessage').textContent=`${jobs.length}職種を比較中。青色の項目は2職種以上で共通する分類・タグです。`; 
  const courseCounts=new Map();jobs.forEach(j=>new Set(jobCourses(j)).forEach(c=>courseCounts.set(c,(courseCounts.get(c)||0)+1)));const commons={tags:commonFor(jobs,'tags'),fields:commonFor(jobs,'fields'),faculties:commonFor(jobs,'faculties'),courses:new Set([...courseCounts].filter(x=>x[1]>1).map(x=>x[0]))};
  const summary=[['共通する検索タグ',commons.tags],['共通する学問系統',commons.fields],['共通する学部・学科系統',commons.faculties]];
- $('compareInsights').innerHTML=`<div class="compare-insights-head"><strong>共通点を見つけよう</strong><span>登録データ上の一致を表示</span></div><div class="compare-insights-grid">${summary.map(([title,items])=>`<div class="compare-insight"><strong>${title}</strong>${items.size?compareChips([...items],items):'<span class="compare-empty">全体で共通する項目なし</span>'}</div>`).join('')}</div><p class="compare-caution">※ 共通点は登録された分類・タグの一致に基づきます。仕事の適性や実際の就職条件を判定するものではありません。</p>`;
+ $('compareInsights').innerHTML=`<div class="compare-insights-head"><strong>共通点を見つけよう</strong><span>登録データ上の一致を表示</span></div><div class="compare-insights-grid">${summary.map(([title,items])=>`<div class="compare-insight"><strong>${title}</strong>${items.size?compareChips([...items],items):'<span class="compare-empty">2職種以上で共通する項目なし</span>'}</div>`).join('')}</div><p class="compare-caution">※ 共通点は登録された分類・タグの一致に基づきます。仕事の適性や実際の就職条件を判定するものではありません。</p>`;
  const sections=[
   {name:'仕事を比べる',rows:[
-   ['どんな仕事？',j=>compareParagraph(j.intro)],
+   ['仕事の概要',j=>compareParagraph(j.overview||j.intro)],
    ['仕事内容の詳細',j=>compareParagraph(j.workDescription&&j.workDescription!==j.intro?j.workDescription:'')],
    ['具体的な業務・活動',j=>compareParagraph(j.dailyTasks)],
    ['社会の中での役割',j=>compareParagraph(j.socialRole)],
