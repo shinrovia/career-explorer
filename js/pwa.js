@@ -1,0 +1,1 @@
+(()=>{if(!('serviceWorker' in navigator)||!window.isSecureContext)return;const root=new URL('../',document.currentScript.src);navigator.serviceWorker.register(new URL('sw.js',root),{scope:root.pathname}).catch(e=>console.warn('PWA:',e));})();
