@@ -64,3 +64,6 @@ HTTPS上でホーム画面追加に対応。iOS/iPadOSはSafariの共有メニ�
 ## Phase 09
 After regenerating HTML, run `python scripts/optimize-pages.py` then `python scripts/verify-pages.py` and `node scripts/verify-app.mjs`.
 Submit the project sitemap in Google Search Console. The project-level robots.txt is supplementary; crawlers use the origin-root robots.txt. Browser performance and PWA installation require testing on the deployed site.
+
+## Phase 10 UI
+トップと探索ページのHTML、css/subjects.cssを更新。個別ページ再生成時は探索ページの exploration-main と exploration-banner の装飾を再適用してください。
