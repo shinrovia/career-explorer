@@ -4,7 +4,7 @@ from lxml import html, etree
 import re, urllib.parse
 r=Path(__file__).resolve().parent.parent
 base='https://shinrovia.github.io/career-explorer/'
-expected={'careers':1000,'academic':25,'faculty':19,'subjects':11,'challenges':12}
+expected={'careers':1000,'academic':25,'faculty':19,'subjects':11,'challenges':12,'discover':0}
 seen=set()
 links=0
 for kind,count in expected.items():
@@ -34,5 +34,5 @@ for kind,count in expected.items():
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 locations=etree.parse(str(r/'sitemap.xml')).xpath('//s:loc/text()',namespaces=ns)
 assert set(locations)==seen|{base}
-assert len(locations)==1073
-print('個別ページ 1,067、索引 5、sitemap 1,073 URL、内部リンク',links,'件 OK')
+assert len(locations)==1074
+print('個別ページ 1,067、索引 6、sitemap 1,074 URL、内部リンク',links,'件 OK')
