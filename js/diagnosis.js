@@ -24,22 +24,36 @@ const INTEREST_AXES = [
 const QUESTIONS=[0,1].flatMap(n=>INTEREST_AXES.map(a=>({axis:a.id,text:a.questions[n]})));
 const INTEREST_LABELS=['','興味は低い','やや低い','どちらともいえない','やや高い','興味は高い'];
 const INTEREST_SHORT_LABELS=['','低い','やや低い','中間','やや高い','高い'];
+let sr7Question=0,sr7AdvanceTimer=null;
 function renderQuestions(){
  bindInterestEvents();
- $('questions').innerHTML=QUESTIONS.map((q,i)=>`<fieldset class="interest-card">
+ clearTimeout(sr7AdvanceTimer);sr7Question=0;
+ $('questions').innerHTML=QUESTIONS.map((q,i)=>`<fieldset class="interest-card sr7-question" data-sr7-question="${i}" hidden>
    <legend class="interest-sr-only">${i+1}問目　${esc(q.text)}</legend>
-   <div class="interest-card-title" aria-hidden="true"><span class="interest-number">${String(i+1).padStart(2,'0')}</span><span>${esc(q.text)}</span></div>
-   <div class="interest-options">${[1,2,3,4,5].map(v=>`<label class="interest-option"><input type="radio" name="interest-q${i}" value="${v}" ${state.diagnosis[i]===v?'checked':''} aria-label="${v}、${esc(INTEREST_LABELS[v])}"><span class="interest-option-face"><b>${v}</b><small>${esc(INTEREST_SHORT_LABELS[v])}</small></span></label>`).join('')}</div>
+   <div class="interest-card-title" tabindex="-1"><span>${esc(q.text)}</span></div>
+   <div class="interest-options">${[1,2,3,4,5].map(v=>`<label class="interest-option"><input type="radio" name="interest-q${i}" value="${v}" ${state.diagnosis[i]===v?'checked':''} aria-label="${v}、${esc(INTEREST_LABELS[v])}"><span class="interest-option-face"><b>${v}</b><small>${esc(INTEREST_LABELS[v])}</small><span class="sr7-choice-check" aria-hidden="true">✓</span></span></label>`).join('')}</div>
  </fieldset>`).join('');
+ sr7ShowQuestion(0,false);
+}
+function sr7Answered(i){return Number.isInteger(state.diagnosis[i])&&state.diagnosis[i]>=1&&state.diagnosis[i]<=5}
+function sr7ShowQuestion(i,focus=true){
+ clearTimeout(sr7AdvanceTimer);sr7Question=Math.max(0,Math.min(QUESTIONS.length-1,i));
+ $('questions').querySelectorAll('[data-sr7-question]').forEach((el,k)=>{el.hidden=k!==sr7Question;el.classList.toggle('sr7-current',k===sr7Question)});
+ $('sr7QuestionCount').textContent=`質問 ${sr7Question+1} / ${QUESTIONS.length}`;
  updateInterestProgress();
+ if(focus)$('questions').querySelector('.sr7-current .interest-card-title')?.focus({preventScroll:true});
 }
 function updateInterestProgress(){
- const count=QUESTIONS.filter((_,i)=>Number.isInteger(state.diagnosis[i])&&state.diagnosis[i]>=1&&state.diagnosis[i]<=5).length;
+ const count=QUESTIONS.filter((_,i)=>sr7Answered(i)).length;
  $('answeredLabel').textContent=`回答 ${count} / ${QUESTIONS.length}問`;
  const progress=$('interestProgress');
  progress.setAttribute('aria-valuemax',String(QUESTIONS.length));
  progress.setAttribute('aria-valuenow',String(count));
  progress.style.setProperty('--progress',`${count/QUESTIONS.length*100}%`);
+ $('sr7QuestionBack').disabled=sr7Question===0;
+ const last=sr7Question===QUESTIONS.length-1;
+ $('sr7QuestionNext').hidden=last;$('sr7QuestionNext').disabled=!sr7Answered(sr7Question);
+ $('showDiagnosisResult').hidden=!last;$('showDiagnosisResult').disabled=count!==QUESTIONS.length;
 }
 function interestScores(answers){
  return INTEREST_AXES.map(a=>{
@@ -103,6 +117,7 @@ function interestCareerMarkup(ranks){
 function diagnosisResult(){
  const missing=QUESTIONS.findIndex((_,i)=>!Number.isInteger(state.diagnosis[i])||state.diagnosis[i]<1||state.diagnosis[i]>5);
  if(missing>=0){
+  sr7ShowQuestion(missing);
   alert(`${missing+1}問目が未回答です。`);
   $('questions').querySelector(`input[name="interest-q${missing}"]`)?.focus();
   return;
@@ -122,6 +137,15 @@ let interestEventsBound=false;
 function bindInterestEvents(){
  if(interestEventsBound)return;
  interestEventsBound=true;
+ $('sr7QuestionBack').addEventListener('click',()=>sr7ShowQuestion(sr7Question-1));
+ $('sr7QuestionNext').addEventListener('click',()=>{if(sr7Answered(sr7Question))sr7ShowQuestion(sr7Question+1)});
+ // Pointer selections advance once. Keyboard radio navigation remains native; Next is explicit.
+ $('questions').addEventListener('click',e=>{
+   const label=e.target.closest('.interest-option');const input=label?.querySelector('input[type="radio"]');if(!input||e.detail===0)return;
+   const i=Number(input.name.slice('interest-q'.length));if(i!==sr7Question||i>=QUESTIONS.length-1)return;
+   clearTimeout(sr7AdvanceTimer);
+   sr7AdvanceTimer=setTimeout(()=>{if(state.page==='diagnosis'&&sr7Question===i&&sr7Answered(i))sr7ShowQuestion(i+1)},160);
+ });
 $('questions').addEventListener('change',e=>{
  if(e.target.matches('input[type="radio"]')&&e.target.name.startsWith('interest-q')){
   const i=Number(e.target.name.slice('interest-q'.length));

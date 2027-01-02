@@ -79,3 +79,14 @@ body[data-career-id] .individual-main .individual-related a img{object-fit:cover
  body[data-career-id] .individual-main .individual-section{scroll-margin-top:64px}
 }
 @media(prefers-reduced-motion:reduce){body[data-career-id] .individual-main *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Permanent career pages use the article's existing category variables. */
+body[data-career-id] .individual-main article .individual-hero h1{color:var(--category-ink,var(--ink))}
+body[data-career-id] .individual-main article .individual-hero>div:first-child{border-top:4px solid var(--category-color,var(--blue))}
+body[data-career-id] .individual-main article .individual-section h2,body[data-career-id] .individual-main article .individual-item h3{color:var(--category-ink,var(--ink))}
+body[data-career-id] .individual-main article .individual-chips :is(a,span){color:var(--category-ink);background:var(--category-bg);border-color:color-mix(in srgb,var(--category-color) 45%,var(--line))}
+body[data-career-id] .individual-main article .individual-nav a{color:var(--category-ink)}
+body[data-career-id] .individual-main article .individual-nav a[aria-current=location]{background:var(--category-bg);box-shadow:inset 0 -2px var(--category-color)}
+body[data-career-id] .individual-main article .individual-actions a[data-compare-link]{background:var(--category-ink);color:white;border-color:var(--category-ink)}
+body[data-career-id] .individual-main article .individual-actions button[aria-pressed=true]{background:var(--category-bg);color:var(--category-ink);border-color:var(--category-color)}
+:root[data-theme="dark"] body[data-career-id] .individual-main article .individual-actions a[data-compare-link]{color:#101827}

@@ -127,3 +127,18 @@
  #compareModal .compare-job-heading strong{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#jobModal *,#compareModal *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Existing category tokens drive the selected profession, including high-contrast dark mode. */
+#jobModal #detail .detail-hero{border-color:var(--category-bg)}
+#jobModal #detail .detail-title{color:var(--category-ink)}
+#jobModal #detail .detail-heading{border-top:4px solid var(--category-color)}
+#jobModal #detail .detail-tabs button.active{background:var(--category-bg);border:1px solid var(--category-color);color:var(--category-ink);box-shadow:none}
+#jobModal #detail .detail-tags .detail-tag{color:var(--category-ink);background:var(--category-bg);border-color:color-mix(in srgb,var(--category-color) 36%,var(--line))}
+#jobModal #detail .detail-tags .detail-tag.active{background:var(--category-ink);color:#fff!important;border-color:var(--category-ink)}
+#jobModal #detail .detail-info .info-item>strong{color:var(--category-ink)}
+#jobModal #detail .school-course-chip{background:var(--category-bg);color:var(--category-ink);border-color:color-mix(in srgb,var(--category-color) 45%,var(--line))}
+#jobModal #detail .detail-action button.compare-action{background:var(--category-ink);border-color:var(--category-ink);color:white}
+#jobModal #detail .detail-action button.saved{color:var(--category-ink)}
+#jobModal #relatedJobs .related-card .related-category{color:var(--category-ink);background:var(--category-bg)}
+:root[data-theme="dark"] #jobModal #detail .detail-action button.compare-action,:root[data-theme="dark"] #jobModal #detail .detail-tags .detail-tag.active{color:#101827!important}
+:root[data-theme="dark"] #jobModal #detail .detail-action button.saved{color:var(--category-ink)!important}

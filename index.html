@@ -11,9 +11,9 @@
     <meta property="og:description" content="高校生のための職業図鑑・進路探究。1000職種を仕事内容、関連学問、学部・学科から探して比較できます。">
     <meta property="og:image" content="https://shinrovia.github.io/career-explorer/assets/job-map-logo.png">
     <meta property="og:type" content="website">
-    <script src="js/theme.js?v=20270103-concept"></script>
+    <script src="js/theme.js?v=20270103-editorial"></script>
     <link rel="stylesheet" href="css/style.css?v=phase12">
-    <link rel="stylesheet" href="css/theme.css?v=20270103-ui45">
+    <link rel="stylesheet" href="css/theme.css?v=20270103-editorial">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#15223c">
@@ -94,7 +94,7 @@
     }
 </style>
 <!-- /SHINROVIA opening styles -->
-<link rel="stylesheet" href="css/explore-discover.css?v=20270102-ui1"><link rel="stylesheet" href="css/detail-compare.css?v=20270103-ui3"><link rel="stylesheet" href="css/saved.css?v=20270103-ui45"></head>
+<link rel="stylesheet" href="css/explore-discover.css?v=20270102-ui1"><link rel="stylesheet" href="css/detail-compare.css?v=20270103-editorial"><link rel="stylesheet" href="css/saved.css?v=20270103-ui45"><link rel="stylesheet" href="css/editorial.css?v=20270103-editorial"></head>
 <body>
     <!-- SHINROVIA opening: runs only on the first normal home visit in this tab session -->
     <script>
@@ -190,10 +190,24 @@
             <p id="startupError" class="startup-error hidden" role="alert">サイトの読み込みに失敗しました。ページを再読み込みしてください。プレビューの場合はZIPを展開し、index.htmlをSafariまたはChromeで開いてください。</p>
             <section class="entry" id="entryPage">
                 <div class="entry-panel">
-                    <h1>未来の選択肢を、広げよう。</h1>
-                    <p class="lead">1,000の職業と大学の学びから、自分らしい進路を見つける。</p>
-                    <h2 class="home-section-title">自分に合った探し方</h2>
-                    <div class="entry-grid home-card-grid">
+                    <header class="sr7-home-heading"><h1>仕事を知る、<wbr>未来を見つける。</h1><p class="lead">1,000の職業と大学の学びから、自分らしい進路を見つける。</p></header>
+                    <h2 class="home-section-title sr7-home-section-title">自分に合った探し方</h2>
+                    <div class="entry-grid home-card-grid sr7-bento">
+                        <button type="button" id="toExplore" class="home-card home-card--career">
+                            <span class="home-card-image"><img src="assets/entry-career.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="home-card-title"><strong>職業を探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description">気になる仕事・分野がある人へ。職業名・カテゴリ・学問・検索タグから自由に探そう。</span>
+                            </span>
+                        </button>
+                        <a href="discover/" id="sr7Today" class="home-card home-card--today">
+                            <span class="home-card-image"><img src="assets/discovery-images/entry.webp" alt="" loading="lazy" decoding="async"></span>
+                            <span class="home-card-body">
+                                <span class="sr7-today-meta"><span>今日の職業</span><time id="sr7TodayDate"></time></span>
+                                <span class="home-card-title"><strong id="sr7TodayName">知らない職業に出会う</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
+                                <span class="home-card-description" id="sr7TodayDescription">毎日、新しい仕事を知る。</span>
+                            </span>
+                        </a>
                         <button type="button" id="toDiagnosis" class="home-card home-card--interest">
                             <span class="home-card-image"><img src="assets/entry-interest.webp" alt="" loading="lazy" decoding="async"></span>
                             <span class="home-card-body">
@@ -206,13 +220,6 @@
                             <span class="home-card-body">
                                 <span class="home-card-title"><strong>学びから探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
                                 <span class="home-card-description">大学で学びたいことから考えたい人へ。学問・学部から関連する職業を見つけよう。</span>
-                            </span>
-                        </button>
-                        <button type="button" id="toExplore" class="home-card home-card--career">
-                            <span class="home-card-image"><img src="assets/entry-career.webp" alt="" loading="lazy" decoding="async"></span>
-                            <span class="home-card-body">
-                                <span class="home-card-title"><strong>職業を探す</strong><span aria-hidden="true" class="home-card-arrow">→</span></span>
-                                <span class="home-card-description">気になる仕事・分野がある人へ。職業名・カテゴリ・学問・検索タグから自由に探そう。</span>
                             </span>
                         </button>
                     </div>
@@ -316,29 +323,17 @@
                             <img src="assets/entry-interest.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
                         </div>
                     </div>
-                    <div class="interest-guide">
-                        <strong>回答の目安</strong>
-                        <div class="interest-guide-scale">
-                            <span>1 興味は低い</span>
-                            <span>3 どちらともいえない</span>
-                            <span>5 興味は高い</span>
-                        </div>
-                    </div>
-                    <div id="questions" class="question-grid"></div>
-                    <div class="interest-submit">
+                    <div class="sr7-quiz">
                         <div class="interest-progress">
-                            <div class="interest-progress-label">
-                                <strong>回答の進み具合</strong>
-                                <span id="answeredLabel" aria-live="polite">回答 0 / 12問</span>
-                            </div>
-                            <div class="interest-progress-track" id="interestProgress" role="progressbar" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
-                                <span></span>
-                            </div>
+                            <div class="interest-progress-label"><strong id="sr7QuestionCount">質問 1 / 12</strong><span id="answeredLabel" aria-live="polite">回答 0 / 12問</span></div>
+                            <div class="interest-progress-track" id="interestProgress" role="progressbar" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span></span></div>
                         </div>
-                        <button class="primary interest-submit-button" id="showDiagnosisResult" type="button">
-                            診断結果を見る 
-                            <span aria-hidden="true">→</span>
-                        </button>
+                        <div id="questions" class="question-grid"></div>
+                        <div class="sr7-quiz-nav">
+                            <button class="sr7-quiz-back" id="sr7QuestionBack" type="button">← 前の質問</button>
+                            <button class="primary" id="sr7QuestionNext" type="button">次の質問 →</button>
+                            <button class="primary interest-submit-button" id="showDiagnosisResult" type="button" hidden>診断結果を見る <span aria-hidden="true">→</span></button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -570,7 +565,9 @@
     <script defer src="data/categories.js?v=20261222-02"></script>
     <script defer src="data/jobs-data.js?v=20261225-1000-webp"></script>
     <script defer src="data/job-readings.js?v=20261225-1000-webp"></script>
-    <script defer src="js/diagnosis.js?v=20261223-interest-step3"></script>
+    <script defer src="data/discovery-data.js"></script>
+    <script defer src="js/daily-career.js?v=20270103-editorial"></script>
+    <script defer src="js/diagnosis.js?v=20270103-editorial"></script>
     <script defer src="js/compare.js?v=20270103-ui45"></script>
     <script defer src="data/academic-fields.js?v=20261225-1"></script>
     <script defer src="data/faculty-fields.js?v=20261226-1"></script>

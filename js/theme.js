@@ -98,15 +98,18 @@
   // Build a common footer while keeping the original static fallback available without JavaScript.
   footer.classList.add('site-footer');
   const layout=make('div','site-footer-layout'), brand=make('div','site-footer-brand');
-  const brandLink=make('a','','SHINROVIA');brandLink.href=url('');
+  const brandLink=make('a','sr7-footer-brand-link');brandLink.href=url('');
+  const logo=make('img','sr7-footer-logo');logo.src=url('assets/job-map-logo.png');logo.alt='';logo.width=48;logo.height=48;logo.decoding='async';
+  brandLink.append(logo,make('span','','SHINROVIA'));
   brand.append(brandLink,make('p','','仕事を知る、未来を見つける。'),make('small','','高校生のための進路探究サイト'));
   const group=(label,items)=>{const box=make('div','site-footer-group'), heading=make('p','site-footer-heading',label);box.append(heading);for(const item of items)box.append(makeLink(item));return box;};
-  layout.append(brand,group('自分に合った探し方',links.slice(0,3)),group('視野を広げる',links.slice(3)),group('一覧から探す',[
-   {key:'directory-careers',title:'職業一覧',url:'careers/'},
-   {key:'directory-academic',title:'学問一覧',url:'academic/'},
-   {key:'directory-faculty',title:'学部・学科一覧',url:'faculty/'},
-   {key:'saved',title:'気になる職業',url:'?page=saved',button:'topCompare'}
-  ]));
+  const linkByKey=key=>links.find(x=>x.key===key);
+  layout.append(brand,group('職業を知る',[linkByKey('career'),linkByKey('discover'),linkByKey('story'),
+   {key:'directory-careers',title:'職業一覧',url:'careers/'}]),
+   group('学びを知る',[linkByKey('learning'),linkByKey('subject'),
+   {key:'directory-academic',title:'学問一覧',url:'academic/'},{key:'directory-faculty',title:'学部・学科一覧',url:'faculty/'}]),
+   group('未来を考える',[linkByKey('interest'),linkByKey('challenge'),
+   {key:'saved',title:'気になる職業',url:'?page=saved',button:'topCompare'}]));
   footer.replaceChildren(layout,make('p','site-footer-note','掲載情報は進路探究の参考です。募集要件・資格制度等は最新の公式情報を確認してください。'));
   document.querySelector('.static-directory-links')?.remove();
   if(staticSection==='story'&&!main.querySelector('.story-example-note')){
@@ -125,6 +128,12 @@
    if(crumb){crumb.hidden=current==='home';crumb.lastElementChild.textContent=item?.title||'';}
   }
   sync();
+  if(detailCareer){
+   const syncHash=()=>main.querySelectorAll('.individual-nav a[href^="#"]').forEach(a=>{
+    if(a.hash===location.hash&&location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+   });
+   syncHash();window.addEventListener('hashchange',syncHash);
+  }
   if(rootApp){const observer=new MutationObserver(sync);for(const [id] of spa){const page=document.getElementById(id+'Page');if(page)observer.observe(page,{attributes:true,attributeFilter:['class']});}}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

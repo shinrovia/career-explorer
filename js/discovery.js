@@ -8,9 +8,7 @@
  function card(j,date=''){const a=link(j,'sr-discover-card'),media=el('span','sr-discover-media'),body=el('span','sr-discover-cardbody');media.append(image(j));if(date)body.append(el('small','sr-history-date',date));body.append(el('small','sr-discover-cat',j.category),el('strong','',j.name));if(j.intro)body.append(el('small','',j.intro));a.append(media,body);return a}
  function hero(j){const a=link(j,'sr-daily-card'),heading=el('span','sr-daily-label','今日の職業'),content=el('span','sr-daily-content'),cta=el('span','sr-daily-action','この仕事を知る');const arrow=el('span','','→');arrow.setAttribute('aria-hidden','true');cta.append(arrow);content.append(el('span','sr-daily-category',j.category),el('strong','sr-daily-title',j.name));if(j.intro)content.append(el('span','sr-daily-intro',j.intro));content.append(cta);a.append(image(j,true),heading,content);return a}
  // Keep the existing local-calendar daily selection and the same master ordering.
- const dayNow=()=>{const now=new Date();return Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)};
- const dateFormat=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long',timeZone:'UTC'});
- const jobForDay=day=>jobs[((day*137)%jobs.length+jobs.length)%jobs.length];
+ const {dayNow,dateFormat,jobForDay}=window.SHINROVIA_DAILY;
  let currentDay;
  function renderDaily(){const day=dayNow();if(day===currentDay)return;currentDay=day;if(dateLabel)dateLabel.textContent=dateFormat.format(new Date(day*86400000));daily.replaceChildren(hero(jobForDay(day)));if(history)history.replaceChildren(...Array.from({length:7},(_,i)=>{const past=day-i-1;return card(jobForDay(past),dateFormat.format(new Date(past*86400000)))}))}
  let last=new Set();function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a}

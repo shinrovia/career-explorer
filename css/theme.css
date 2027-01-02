@@ -531,3 +531,23 @@ body[data-site-section] :is(.primary,.header-link,.individual-cta,.sr4-pick):act
 @media(prefers-reduced-motion:reduce){body[data-site-section] :is(.primary,.header-link,.site-nav-links a,.home-card,.subject-card,.study-card,.individual-card,.individual-cta,.individual-actions button,.sr4-pick){transition:none;transform:none!important}}
 #explorePage .star .sr3-icon{width:20px;height:20px;pointer-events:none;display:block}
 #explorePage .star.on .sr3-icon{fill:currentColor}
+
+/* Editorial & Experience: shared chrome, no new global layout engine. */
+body[data-site-section] .topbar{background:color-mix(in srgb,var(--ui-panel,var(--theme-surface-ffffff)) 89%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line);border-radius:18px;box-shadow:0 5px 22px #15223c09}
+body[data-site-section] .topbar .brand b{letter-spacing:.035em;font-weight:800}
+body[data-site-section] .topbar .brand-logo{object-fit:contain}
+body[data-site-section] .topbar .theme-control select{background:color-mix(in srgb,var(--ui-panel) 75%,var(--bg));border-color:var(--line)}
+body[data-site-section] .site-navigation:not(.site-nav-compact){background:var(--ui-panel);border-color:var(--line);padding:5px;border-radius:14px}
+body[data-site-section] .site-nav-links a[aria-current]{background:var(--site-tint);color:var(--site-accent)}
+body[data-site-section] .site-footer{background:var(--ui-panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,44px);margin-top:48px}
+body[data-site-section] .site-footer .site-footer-layout{grid-template-columns:minmax(190px,1.2fr) repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+body[data-site-section] .site-footer-brand>a.sr7-footer-brand-link{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:830;letter-spacing:.025em;text-decoration:none}
+.sr7-footer-logo{width:48px;height:48px;object-fit:contain;flex:none}
+body[data-site-section] .site-footer-brand p{margin:12px 0 5px;font-size:13px;font-weight:650}
+body[data-site-section] .site-footer-brand small{font-size:11px;color:var(--sub)}
+body[data-site-section] .site-footer-group{gap:9px}
+body[data-site-section] .site-footer-heading{font-size:14px;font-weight:750;margin-bottom:4px;color:var(--ink)}
+body[data-site-section] .site-footer-group a{font-size:13px;color:var(--sub);line-height:1.6;min-height:25px;display:inline-flex;align-items:center;width:fit-content;max-width:100%}
+body[data-site-section] .site-footer-note{padding-top:20px;margin-top:27px;text-align:left;font-size:11px;line-height:1.7;border-color:var(--line)}
+@media(max-width:850px){body[data-site-section] .site-footer .site-footer-layout{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}body[data-site-section] .site-footer-brand{grid-column:1/-1}}
+@media(max-width:500px){body[data-site-section] .site-footer .site-footer-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}body[data-site-section] .site-footer{padding:18px;border-radius:18px}body[data-site-section] .site-footer-group a{min-height:36px;font-size:12px}body[data-site-section] .site-footer-brand>a.sr7-footer-brand-link{font-size:20px} .sr7-footer-logo{width:40px;height:40px}}

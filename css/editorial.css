@@ -1,0 +1,116 @@
+/* Editorial & Experience: home, question flow and feature articles. */
+#entryPage .entry-panel{width:min(1200px,100%);padding:clamp(8px,2.5vw,28px);background:none;border:0;box-shadow:none}
+#entryPage .sr7-home-heading{margin:clamp(14px,4vw,45px) 0 26px;text-align:left}
+#entryPage .sr7-home-heading h1{font-size:clamp(30px,4.9vw,60px);line-height:1.22;letter-spacing:-.045em;font-weight:820;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}
+#entryPage .sr7-home-heading .lead{font-size:clamp(14px,1.6vw,18px);margin:14px 0 0;color:var(--sub)}
+#entryPage .home-section-title{font-size:clamp(20px,2.5vw,28px);text-align:left;margin:35px 0 12px;letter-spacing:-.035em}
+#entryPage .sr7-home-section-title{margin-top:0}
+#entryPage .sr7-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(230px,auto) minmax(200px,auto);gap:14px}
+#entryPage .sr7-bento .home-card{position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;padding:0;gap:0;text-align:left;isolation:isolate;background:var(--ui-panel);border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none}
+#entryPage .sr7-bento .home-card--career{grid-column:span 2;grid-row:span 2;min-height:440px}
+#entryPage .sr7-bento .home-card--today{grid-column:span 2;min-height:235px}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today) .home-card-image{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today) .home-card-image img{height:100%;width:100%;object-fit:cover}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today)::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent 14%,rgba(9,19,33,.15) 35%,rgba(9,19,33,.89) 100%)}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today) .home-card-body{color:white;position:relative;z-index:1;margin-top:auto;padding:clamp(18px,3vw,30px);background:transparent;min-height:0}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today) :is(.home-card-title strong,.home-card-description){color:white;text-shadow:0 1px 10px #0007}
+#entryPage .sr7-bento .home-card--career .home-card-title strong{font-size:clamp(30px,4vw,46px);line-height:1.2}
+#entryPage .sr7-bento .home-card--today .home-card-title strong{font-size:clamp(20px,2.6vw,31px);line-height:1.35}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today) .home-card-description{font-size:14px;line-height:1.65;min-height:0}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today) .home-card-arrow{background:#fff3;border:1px solid #fff6;color:white;border-radius:50%;width:42px;height:42px;flex:none}
+#entryPage .sr7-today-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:white;font-weight:650}
+#entryPage .sr7-today-meta>span{padding:5px 9px;border-radius:7px;background:#fff3;border:1px solid #fff6}
+#entryPage .sr7-bento :is(.home-card--interest,.home-card--learning) .home-card-image{height:auto;aspect-ratio:2/1;width:100%;border-radius:0;margin:0}
+#entryPage .sr7-bento :is(.home-card--interest,.home-card--learning) .home-card-body{padding:14px;flex:1;background:var(--ui-panel)}
+#entryPage .sr7-bento :is(.home-card--interest,.home-card--learning) .home-card-title strong{font-size:clamp(15px,1.4vw,19px);line-height:1.4}
+#entryPage .sr7-bento :is(.home-card--interest,.home-card--learning) .home-card-description{font-size:12px;line-height:1.65;min-height:0}
+#entryPage .home-discovery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#entryPage .home-discovery-grid .home-card{min-width:0;display:flex;flex-direction:column;padding:0;gap:0;overflow:hidden}
+#entryPage .home-discovery-grid .home-card-image{aspect-ratio:16/10;width:100%;height:auto;border-radius:0;margin:0}
+#entryPage .home-discovery-grid .home-card-body{padding:14px;flex:1}
+#entryPage .home-discovery-grid .home-card-title strong{font-size:clamp(14px,1.4vw,19px);line-height:1.4}
+#entryPage .home-discovery-grid .home-card-description{min-height:0;font-size:12px}
+#entryPage .home-section-lead{text-align:left;margin:0 0 14px}
+#entryPage .entry-foot{font-size:12px;margin:22px 0 0;color:var(--sub)}
+@media(max-width:850px){#entryPage .sr7-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:12px}#entryPage .sr7-bento .home-card--career,#entryPage .sr7-bento .home-card--today{grid-column:span 1;grid-row:auto;min-height:310px}#entryPage .home-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:580px){#entryPage .entry-panel{padding:7px 3px}#entryPage .sr7-home-heading{margin:16px 0 22px}#entryPage .sr7-bento .home-card--career,#entryPage .sr7-bento .home-card--today{grid-column:span 2;min-height:255px}#entryPage .sr7-bento .home-card--today{min-height:235px}#entryPage .sr7-bento .home-card{border-radius:17px}#entryPage .sr7-bento .home-card-title{gap:5px}#entryPage .sr7-bento :is(.home-card--interest,.home-card--learning) .home-card-body,#entryPage .home-discovery-grid .home-card-body{padding:12px 10px}#entryPage .home-discovery-grid .home-card-arrow,#entryPage .sr7-bento :is(.home-card--interest,.home-card--learning) .home-card-arrow{width:25px;height:25px;flex:none}#entryPage .home-discovery-grid .home-card-title{gap:4px}}
+/* One question, five fully labeled touch targets. */
+#diagnosisPage .interest-shell{width:min(800px,100%);margin:auto}
+#diagnosisPage .interest-header{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:18px;padding:16px;align-items:center;margin-bottom:18px}
+#diagnosisPage .interest-header h2{font-size:clamp(19px,2.5vw,26px);margin-bottom:5px}
+#diagnosisPage .interest-header p{font-size:13px;line-height:1.6}
+#diagnosisPage .interest-hero-image{width:140px;aspect-ratio:2/1}
+#diagnosisPage .sr7-quiz{padding:clamp(16px,3vw,30px);background:var(--ui-panel);border:1px solid var(--line);border-radius:22px}
+#diagnosisPage .sr7-quiz .interest-progress{margin:0 0 22px;width:100%}
+#diagnosisPage .sr7-quiz .interest-progress-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:8px}
+#diagnosisPage .sr7-quiz .interest-progress-label strong{color:var(--site-accent);font-size:15px}
+#diagnosisPage .sr7-quiz .interest-progress-track{height:7px}
+#diagnosisPage .sr7-quiz .interest-progress-track span{transition:width .22s ease}
+#diagnosisPage .sr7-quiz #questions{display:block}
+#diagnosisPage .sr7-quiz [hidden]{display:none!important}
+#diagnosisPage .sr7-quiz .sr7-question{display:flex;gap:20px;border:0;padding:0;margin:0;box-shadow:none}
+#diagnosisPage .sr7-quiz .interest-card-title{font-size:clamp(21px,3vw,30px);line-height:1.45;letter-spacing:-.025em;min-height:2.9em;outline:none}
+#diagnosisPage .sr7-quiz .interest-options{grid-template-columns:1fr;gap:8px}
+#diagnosisPage .sr7-quiz .interest-option-face{display:flex;flex-direction:row;justify-content:flex-start;gap:13px;padding:9px 14px;min-height:53px;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);transition:background .16s,border-color .16s}
+#diagnosisPage .sr7-quiz .interest-option-face b{display:grid;place-items:center;border-radius:50%;background:var(--ui-panel);border:1px solid var(--line);width:31px;height:31px;flex:none;font-size:14px}
+#diagnosisPage .sr7-quiz .interest-option-face small{font-size:15px;text-align:left;flex:1}
+#diagnosisPage .sr7-quiz .sr7-choice-check{font-size:18px;visibility:hidden;color:var(--site-accent)}
+#diagnosisPage .sr7-quiz .interest-option input:checked+.interest-option-face{background:var(--site-tint);color:var(--site-accent);border-color:var(--site-accent)}
+#diagnosisPage .sr7-quiz .interest-option input:checked+.interest-option-face .sr7-choice-check{visibility:visible}
+#diagnosisPage .sr7-quiz-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+#diagnosisPage .sr7-quiz-back{border:1px solid var(--line);background:var(--ui-panel);color:var(--ink);min-height:44px;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:650}
+#diagnosisPage .sr7-quiz-nav button:disabled{opacity:.45;cursor:not-allowed}
+#diagnosisPage .sr7-quiz-nav .primary{min-height:44px;font-size:14px}
+@media(max-width:600px){#diagnosisPage .interest-header{display:block;padding:12px;margin-bottom:12px}#diagnosisPage .interest-hero-image{display:none}#diagnosisPage .sr7-quiz .interest-card-title{min-height:0}#diagnosisPage .sr7-quiz .sr7-question{gap:16px}#diagnosisPage .sr7-quiz .interest-option-face{min-height:49px;padding:7px 10px}#diagnosisPage .sr7-quiz .interest-option-face small{font-size:14px}#diagnosisPage .sr7-quiz .interest-progress{margin-bottom:17px}}
+/* Article composition: editorial cover, readable content and a visual sequence. */
+.sr7-story{width:min(1080px,100%);margin:auto}
+.sr7-story .individual-hero{position:relative;display:flex!important;align-items:flex-end!important;isolation:isolate;overflow:hidden;border:0!important;padding:0!important;border-radius:24px;min-height:clamp(300px,45vw,500px);background:#18283a}
+.sr7-story .individual-hero .individual-image-frame{position:absolute;inset:0;z-index:-2;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;margin:0!important}
+.sr7-story .individual-hero .individual-image-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.sr7-story .individual-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#111a2905 10%,#111a292e 40%,#111a29e8 100%);pointer-events:none}
+.sr7-story .individual-hero>div:first-child{width:100%;padding:clamp(22px,5vw,52px);color:white}
+.sr7-story .individual-hero h1{color:white!important;font-size:clamp(38px,7vw,76px)!important;line-height:1.1!important;letter-spacing:-.045em;font-weight:850;margin:12px 0}
+.sr7-story .individual-hero p{color:white!important;font-size:clamp(16px,2.2vw,24px)!important;margin:0!important;line-height:1.6}
+.sr7-story .individual-hero .individual-category{color:white!important;background:#ffffff26!important;border:1px solid #ffffff65!important;font-size:12px;letter-spacing:.13em}
+.sr7-story .sr7-story-intro{font-size:clamp(17px,2vw,22px);font-weight:550;line-height:1.8;margin:28px 0 18px;color:var(--ink)}
+.sr7-story .sr7-story-contents{display:flex;align-items:flex-start;gap:14px 25px;padding:18px 20px;background:var(--ui-panel);border:1px solid var(--line);border-radius:16px;margin:0 0 32px;color:var(--ink)}
+.sr7-story .sr7-story-contents>strong{white-space:nowrap;font-size:14px;padding-top:7px}
+.sr7-story .sr7-story-contents>div{display:flex;gap:8px;flex-wrap:wrap}
+.sr7-story .sr7-story-contents a{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px;text-decoration:none}
+.sr7-story section.individual-section[id^=stage-]{display:grid;grid-template-columns:minmax(155px,.7fr) minmax(0,2fr);gap:clamp(15px,4vw,38px);border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:32px 0;margin:0;scroll-margin-top:80px}
+.sr7-story section.individual-section[id^=stage-] h2{font-size:clamp(23px,3vw,34px);line-height:1.4;letter-spacing:-.035em;margin:0;align-self:start}
+.sr7-story .individual-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sr7-story .individual-related>a{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-bottom:3px solid var(--category-color,var(--line));border-radius:16px;background:var(--ui-panel);padding:0;text-decoration:none}
+.sr7-story .individual-related>a:nth-child(odd):last-child{grid-column:span 2}
+.sr7-story .individual-related>a img{width:100%;height:auto!important;aspect-ratio:16/10;max-height:270px;object-fit:cover;border:0;border-radius:0}
+.sr7-story .individual-related>a strong{padding:13px 13px 0;color:var(--ink);font-size:clamp(14px,1.7vw,18px);line-height:1.4;overflow-wrap:anywhere}
+.sr7-story .individual-related>a small{color:var(--category-ink,var(--sub));font-size:12px;margin:6px 13px 12px}
+.sr7-story #study{scroll-margin-top:80px;border-radius:20px;padding:clamp(16px,3vw,28px)}
+.sr7-story .sr7-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sr7-story .sr7-related-grid a{background:var(--ui-panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-width:0;color:var(--ink)}
+.sr7-story .sr7-related-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.sr7-story .sr7-related-grid strong{padding:12px 12px 4px;font-size:16px}
+.sr7-story .sr7-related-grid small{padding:0 12px 14px;color:var(--sub);line-height:1.6}
+@media(max-width:700px){.sr7-story .individual-hero{min-height:320px;border-radius:18px}.sr7-story .sr7-story-contents{display:block;padding:14px;margin-bottom:22px}.sr7-story .sr7-story-contents>div{margin-top:10px}.sr7-story section.individual-section[id^=stage-]{grid-template-columns:1fr;gap:15px;padding:24px 0}.sr7-story .sr7-related-grid{grid-template-columns:1fr 1fr}.sr7-story .sr7-related-grid a:last-child{grid-column:1/-1}.sr7-story .sr7-related-grid a:last-child img{max-height:200px}}
+@media(prefers-reduced-motion:reduce){#diagnosisPage .sr7-quiz *{transition:none!important;animation:none!important}}
+.sr7-story .sr7-related-grid a>div{padding:12px 14px 16px}
+.sr7-story .sr7-related-grid h3{margin:0 0 5px;font-size:17px;color:var(--ink)}
+.sr7-story .sr7-related-grid p{margin:0;color:var(--sub);font-size:13px;line-height:1.6}
+.sr7-story .sr7-story-return{display:table;margin:22px auto 0}
+/* Override the older entry-grid specificity and keep captions on the photo's lower edge. */
+#entryPage .entry-grid.home-card-grid.sr7-bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#entryPage .home-discovery-grid.home-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#entryPage .sr7-home-heading h1,#entryPage .sr7-home-heading .lead{text-align:left;margin-left:0;margin-right:0}
+#entryPage .sr7-home-heading{margin-top:4px}
+#entryPage .sr7-bento :is(.home-card--career,.home-card--today) .home-card-body{flex:0 0 auto;width:100%;border:0}
+#entryPage .sr7-bento .home-card--career{min-height:420px}
+#diagnosisPage .sr7-quiz .interest-progress{max-width:none}
+#diagnosisPage .interest-header{margin:0 0 12px}
+#diagnosisPage .sr7-quiz{padding:clamp(14px,2vw,23px)}
+#diagnosisPage .sr7-quiz .interest-card-title{min-height:0;font-size:clamp(20px,2.6vw,28px)}
+#diagnosisPage .sr7-quiz .interest-option-face{min-height:48px;padding-block:7px}
+#diagnosisPage .sr7-quiz .sr7-question{gap:14px}
+#diagnosisPage .sr7-quiz .interest-progress{margin-bottom:16px}
+#diagnosisPage .sr7-quiz-nav{margin-top:16px}
+@media(max-width:850px){#entryPage .entry-grid.home-card-grid.sr7-bento,#entryPage .home-discovery-grid.home-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#entryPage .sr7-bento .home-card--career{min-height:310px}}
+@media(max-width:580px){#entryPage .sr7-bento .home-card--career{min-height:255px}#diagnosisPage .interest-header{margin:0 0 9px;padding:10px}#diagnosisPage .sr7-quiz .interest-option-face{min-height:44px;padding-block:5px}#diagnosisPage .sr7-quiz .interest-options{gap:6px}#diagnosisPage .sr7-quiz-nav{margin-top:13px}}
