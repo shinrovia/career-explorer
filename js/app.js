@@ -30,20 +30,51 @@ const state={page:'entry',selected:null,view:'card',pageNumber:1,category:'',que
 // The number of results per page is independent of viewport size or orientation.
 let PAGE_SIZE=20;
 let pageSizeChoice='20';
-let filtersOpen=true;
+let filtersOpen=false;
+const srMobileFilters=window.matchMedia("(max-width: 760px)");
 function pageCount(total){return Math.max(1,Math.ceil(total/PAGE_SIZE))}
 function setFilterPanel(open,moveFocus=false){
  filtersOpen=Boolean(open);
- $('searchPanel').hidden=!filtersOpen;
+ const panel=$('searchPanel'),mobile=srMobileFilters.matches,modal=filtersOpen&&mobile&&state.page==='explore';
+ panel.hidden=!filtersOpen;
  $('exploreWorkspace').classList.toggle('filters-collapsed',!filtersOpen);
  $('filterToggle').setAttribute('aria-expanded',String(filtersOpen));
- $('filterToggleLabel').textContent=filtersOpen?'検索・絞り込みを閉じる':'検索・絞り込みを開く';
+ $('filterToggleLabel').textContent=filtersOpen?'絞り込みを閉じる':'絞り込み';
+ $('srFilterBackdrop').hidden=!modal;
+ document.documentElement.classList.toggle('sr-filter-lock',modal);
+ if(modal){panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');}
+ else{panel.removeAttribute('role');panel.removeAttribute('aria-modal');}
  if(moveFocus)$('filterToggle').focus({preventScroll:true});
+ else if(modal)panel.querySelector('button')?.focus({preventScroll:true});
+}
+let srLastCategory=null;
+function srCategoryArrows(){
+ const strip=$('srCategoryChips');
+ $('srCategoryPrev').disabled=strip.scrollLeft<=2;
+ $('srCategoryNext').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;
 }
 function updateFilterCount(){
- const count=['query','category','field','faculty','schoolGroup','schoolCourse','track','favoriteOnly'].filter(k=>Boolean(state[k])).length+state.tags.length;
+ const count=['field','faculty','schoolGroup','schoolCourse','track','favoriteOnly'].filter(k=>Boolean(state[k])).length+state.tags.length;
  $('filterCount').hidden=!count;
- $('filterCount').textContent=count?count+'条件':'';
+ $('filterCount').textContent=count?String(count):'';
+ const any=Boolean(count||state.category||state.query);
+ $('srClearAll').hidden=!any;
+ const strip=$('srCategoryChips');
+ strip.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===state.category)));
+ if(srLastCategory!==state.category){
+  srLastCategory=state.category;
+  const chosen=strip.querySelector('[aria-pressed="true"]');
+  if(chosen){if(!state.category)strip.scrollLeft=0;else if(chosen.offsetLeft<strip.scrollLeft||chosen.offsetLeft+chosen.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=chosen.offsetLeft-strip.clientWidth/2+chosen.offsetWidth/2;}
+ }
+ srCategoryArrows();
+}
+function srCompareTray(){
+ const n=state.favorites.length;
+ $('srCompareTray').hidden=!n;
+ $('srCompareCount').textContent='気になる職業 '+n+'件';
+ $('srCompareHint').textContent=n<2?'あと1職種で比較できます':'最大3職種を比較できます';
+ $('srCompareButton').disabled=n<2;
+ $('srSavedOnly').textContent=state.favoriteOnly?'保存済みを解除':'保存済みに絞る';
 }
 function scrollToResults(){
  const listing=$('listingPanel');
@@ -54,7 +85,7 @@ function scrollToResults(){
 function saveFavorites(){try{localStorage.setItem('careerCompareSavedV1',JSON.stringify(state.favorites))}catch(e){console.warn('お気に入りを保存できません',e)}$('savedCount').textContent=String(state.favorites.length)}
 const detailTrail=[];
 let listOriginId=null;
-function showPage(page){if(!$('jobModal').classList.contains('hidden')&&page!=='explore')closeModal('jobModal');state.page=page;['entry','diagnosis','explore','learning'].forEach(name=>$(name+'Page').classList.toggle('hidden',name!==page));window.scrollTo(0,0);if(page==='explore'){updateTags();renderJobs()}}
+function showPage(page){if(page!=='explore'&&filtersOpen)setFilterPanel(false);if(!$('jobModal').classList.contains('hidden')&&page!=='explore')closeModal('jobModal');state.page=page;['entry','diagnosis','explore','learning'].forEach(name=>$(name+'Page').classList.toggle('hidden',name!==page));window.scrollTo(0,0);if(page==='explore'){updateTags();renderJobs()}}
 function academicTerms(value){return String(value||'').split(/[、,，;；\n]+/).map(x=>x.trim()).filter(Boolean)}
 function academicOptions(key, selectId, blankLabel){
  const counts=new Map();
@@ -62,18 +93,20 @@ function academicOptions(key, selectId, blankLabel){
  const sorted=[...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ja'));
  $(selectId).innerHTML=`<option value="">${blankLabel}</option>`+sorted.map(([name,n])=>`<option value="${esc(name)}">${esc(name)}（${n}職種）</option>`).join('');
 }
-function makeOptions(){const cats=CATEGORY_ORDER;$('categorySelect').innerHTML='<option value="">すべてのカテゴリ</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');const tags=[...new Set(JOBS.flatMap(j=>j.tags))].sort((a,b)=>a.localeCompare(b,'ja'));$('tagSelect').innerHTML='<option value="">タグを追加</option>'+tags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');academicOptions('fields','fieldSelect','すべての学問系統');academicOptions('faculties','facultySelect','すべての学部・学科系統');$('jobTotal').textContent=JOBS.length+'職種を掲載';}
+function makeOptions(){const cats=CATEGORY_ORDER;
+ $('srCategoryChips').innerHTML=['',...cats].map(c=>`<button type="button" data-category="${esc(c)}" aria-pressed="${!c}" style="${c?categoryStyle(c):''}">${c?'<span class="sr-category-dot" aria-hidden="true"></span>':''}${esc(c||'すべて')}</button>`).join('');
+ $('categorySelect').innerHTML='<option value="">すべてのカテゴリ</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');const tags=[...new Set(JOBS.flatMap(j=>j.tags))].sort((a,b)=>a.localeCompare(b,'ja'));$('tagSelect').innerHTML='<option value="">タグを追加</option>'+tags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');academicOptions('fields','fieldSelect','すべて');academicOptions('faculties','facultySelect','すべて');$('jobTotal').textContent=JOBS.length+'職種を掲載';}
 function schoolOption(value,label,count){return '<option value="'+esc(value)+'">'+esc(label)+'（'+count+'職種）</option>'}
 function makeSchoolOptions(){
- $('schoolGroupSelect').innerHTML='<option value="">すべての教科</option>'+Object.keys(SCHOOL_COURSES).map(g=>schoolOption(g,g,JOBS.filter(j=>hasSchoolGroup(j,g)).length)).join('');
- $('trackSelect').innerHTML='<option value="">すべての文理区分</option>'+TRACKS.map(t=>schoolOption(t,t,JOBS.filter(j=>j.track===t).length)).join('');
+ $('schoolGroupSelect').innerHTML='<option value="">すべて</option>'+Object.keys(SCHOOL_COURSES).map(g=>schoolOption(g,g,JOBS.filter(j=>hasSchoolGroup(j,g)).length)).join('');
+ $('trackSelect').innerHTML='<option value="">すべて</option>'+TRACKS.map(t=>schoolOption(t,t,JOBS.filter(j=>j.track===t).length)).join('');
  updateSchoolCourses();
 }
 function updateSchoolCourses(){
  const groups=state.schoolGroup?[state.schoolGroup]:Object.keys(SCHOOL_COURSES);
  const selected=state.schoolCourse;
  if(selected&&state.schoolGroup&&COURSE_GROUP.get(selected)!==state.schoolGroup)state.schoolCourse='';
- $('schoolCourseSelect').innerHTML='<option value="">すべての科目</option>'+groups.map(g=>'<optgroup label="'+esc(g)+'">'+(SCHOOL_COURSES[g]||[]).map(c=>schoolOption(c,c,JOBS.filter(j=>jobCourses(j).includes(c)).length)).join('')+'</optgroup>').join('');
+ $('schoolCourseSelect').innerHTML='<option value="">すべて</option>'+groups.map(g=>'<optgroup label="'+esc(g)+'">'+(SCHOOL_COURSES[g]||[]).map(c=>schoolOption(c,c,JOBS.filter(j=>jobCourses(j).includes(c)).length)).join('')+'</optgroup>').join('');
  $('schoolGroupSelect').value=state.schoolGroup;
  $('schoolCourseSelect').value=state.schoolCourse;
  $('trackSelect').value=state.track;
@@ -81,11 +114,11 @@ function updateSchoolCourses(){
 const searchCache=new Map();
 function searchTerms(j){if(!searchCache.has(j.id))searchCache.set(j.id,[j.name,j.intro,j.overview,jobReading(j)].map(readingKey));return searchCache.get(j.id)}
 function filtered(){const q=readingKey(state.query);return SORTED_JOBS.filter(j=>(!state.category||j.category===state.category)&&(!state.field||academicTerms(j.fields).includes(state.field))&&(!state.faculty||academicTerms(j.faculties).includes(state.faculty))&&(!state.schoolGroup||hasSchoolGroup(j,state.schoolGroup))&&(!state.schoolCourse||jobCourses(j).includes(state.schoolCourse))&&(!state.track||j.track===state.track)&&(!state.favoriteOnly||state.favorites.includes(j.id))&&state.tags.every(t=>j.tags.includes(t))&&(!q||searchTerms(j).some(v=>v.includes(q))))}
-function updateTags(){const active=$('activeTags');active.innerHTML=[...([['schoolGroup','教科'],['schoolCourse','科目'],['track','文理']].filter(([key])=>state[key]).map(([key,title])=>`<button class="active-tag school-active" type="button" data-clear-school="${key}">${title}：${esc(state[key])} ×</button>`)),...(state.field?[`<button class="active-tag academic-active" type="button" data-clear-academic="field">学問：${esc(state.field)} ×</button>`]:[]),...(state.faculty?[`<button class="active-tag academic-active" type="button" data-clear-academic="faculty">学部：${esc(state.faculty)} ×</button>`]:[]),...state.tags.map(t=>`<button class="active-tag" data-remove-tag="${esc(t)}" type="button">#${esc(t)} ×</button>`)].join('')||'<span class="muted">選択中の条件はありません。</span>';updateFilterCount();}
+function updateTags(){const active=$('activeTags');active.innerHTML=[...([['query','検索'],['category','カテゴリ'],['favoriteOnly','保存済み']].filter(([key])=>state[key]).map(([key,title])=>`<button class="active-tag" type="button" data-clear-simple="${key}">${title}${key==='favoriteOnly'?'':'：'+esc(state[key])} ×</button>`)),...([['schoolGroup','教科'],['schoolCourse','科目'],['track','文理']].filter(([key])=>state[key]).map(([key,title])=>`<button class="active-tag school-active" type="button" data-clear-school="${key}">${title}：${esc(state[key])} ×</button>`)),...(state.field?[`<button class="active-tag academic-active" type="button" data-clear-academic="field">学問：${esc(state.field)} ×</button>`]:[]),...(state.faculty?[`<button class="active-tag academic-active" type="button" data-clear-academic="faculty">学部：${esc(state.faculty)} ×</button>`]:[]),...state.tags.map(t=>`<button class="active-tag" data-remove-tag="${esc(t)}" type="button">#${esc(t)} ×</button>`)].join('')||'';updateFilterCount();}
 function setFilters(reset=true){if(reset)state.pageNumber=1;updateTags();renderJobs()}
 function toggleTagFilter(tag){if(!tag)return;if(!$('jobModal').classList.contains('hidden'))closeModal('jobModal');const index=state.tags.indexOf(tag);if(index>=0)state.tags.splice(index,1);else state.tags.push(tag);state.pageNumber=1;state.favoriteOnly=false;$('onlyFavorites').checked=false;showPage('explore');setFilters();}
 function toggleFavorite(id){const idx=state.favorites.indexOf(id);if(idx>=0)state.favorites.splice(idx,1);else state.favorites.push(id);saveFavorites();renderJobs(true);if(state.selected===id)renderDetail();}
-function starButton(j){return `<button class="star ${state.favorites.includes(j.id)?'on':''}" type="button" data-fav="${j.id}" aria-label="${state.favorites.includes(j.id)?'気になる職業から外す':'気になる職業に追加'}">${state.favorites.includes(j.id)?'★':'☆'}</button>`}
+function starButton(j){return `<button class="star ${state.favorites.includes(j.id)?'on':''}" type="button" data-fav="${j.id}" aria-pressed="${state.favorites.includes(j.id)}" aria-label="${state.favorites.includes(j.id)?'気になる職業から外す':'気になる職業に追加'}">${state.favorites.includes(j.id)?'★':'☆'}</button>`}
 // Use the same occupation-category palette throughout the site.
 function categoryStyle(category){
  const map=window.CAREER_CATEGORY_COLORS||{};
@@ -105,10 +138,12 @@ function imageMarkup(j, cls, lazy=true, descriptive=false){
 function hasSpecificExample(j,key,base){
  return Boolean(j[key]) && (Number(j.id)<=600 || j[key]!==j[base]);
 }
-function card(j){return `<div class="job-card ${state.selected===j.id?'selected':''}" data-job="${j.id}" style="${categoryStyle(j.category)}" role="button" tabindex="0" aria-label="${esc(j.name)}の詳細を見る">${imageMarkup(j,'job-image')}<div class="card-star">${starButton(j)}</div><div class="card-body"><div class="job-category">${esc(j.category)}</div><div class="job-name-block"><div class="job-name">${esc(j.name)}</div></div><div class="job-tags">${j.tags.slice(0,4).map(t=>`<button type="button" class="job-tag ${state.tags.includes(t)?'active':''}" data-filter-tag="${esc(t)}" aria-label="タグ『${esc(t)}』で職業を絞り込む" aria-pressed="${state.tags.includes(t)}">#${esc(t)}</button>`).join('')}</div></div></div>`}
+function card(j){return `<div class="job-card ${state.selected===j.id?'selected':''}" data-job="${j.id}" style="${categoryStyle(j.category)}" role="button" tabindex="0" aria-label="${esc(j.name)}の詳細を見る">${imageMarkup(j,'job-image')}<div class="card-star">${starButton(j)}</div><div class="card-body"><div class="job-category">${esc(j.category)}</div><div class="job-name-block"><div class="job-name">${esc(j.name)}</div></div>${j.intro?`<p class="sr-card-intro">${esc(j.intro)}</p>`:''}<div class="job-tags">${j.tags.slice(0,4).map(t=>`<button type="button" class="job-tag ${state.tags.includes(t)?'active':''}" data-filter-tag="${esc(t)}" aria-label="タグ『${esc(t)}』で職業を絞り込む" aria-pressed="${state.tags.includes(t)}">#${esc(t)}</button>`).join('')}</div></div></div>`}
 function listRow(j){return `<div class="job-row ${state.selected===j.id?'selected':''}" data-job="${j.id}" style="${categoryStyle(j.category)}" role="button" tabindex="0" aria-label="${esc(j.name)}の詳細を見る">${starButton(j)}<span class="id-num">${j.id}</span><span class="job-name-block">${readingMarkup(j)}<span class="job-name">${esc(j.name)}</span></span><span class="job-category">${esc(j.category)}</span></div>`}
 function renderJobs(keepScroll=false){
  const arr=filtered(),pages=pageCount(arr.length);
+ srCompareTray();
+ $('srApplyFilters').textContent=arr.length.toLocaleString('ja-JP')+'件の職業を見る';
  state.pageNumber=Math.max(1,Math.min(state.pageNumber,pages));
  const start=(state.pageNumber-1)*PAGE_SIZE, end=Math.min(start+PAGE_SIZE,arr.length);
  $('resultCount').textContent=arr.length?`${arr.length.toLocaleString('ja-JP')}件の職業（${(start+1).toLocaleString('ja-JP')}〜${end.toLocaleString('ja-JP')}件を表示）`:'0件の職業';
@@ -400,8 +435,29 @@ $('schoolGroupSelect').addEventListener('change',e=>{state.schoolGroup=e.target.
   renderJobs();
   scrollToResults();
  });
- setFilterPanel(true);
- $('topCompare').addEventListener('click',openCompare);$('searchInput').addEventListener('input',e=>{state.query=e.target.value;setFilters()});$('categorySelect').addEventListener('change',e=>{state.category=e.target.value;setFilters()});$('tagSelect').addEventListener('change',e=>{if(e.target.value&&!state.tags.includes(e.target.value))state.tags.push(e.target.value);e.target.value='';setFilters()});$('fieldSelect').addEventListener('change',e=>{state.field=e.target.value;setFilters()});$('facultySelect').addEventListener('change',e=>{state.faculty=e.target.value;setFilters()});$('onlyFavorites').addEventListener('change',e=>{state.favoriteOnly=e.target.checked;setFilters()});$('activeTags').addEventListener('click',e=>{const school=e.target.closest('[data-clear-school]');if(school){const k=school.dataset.clearSchool;if(['schoolGroup','schoolCourse','track'].includes(k)){state[k]='';if(k==='schoolGroup')state.schoolCourse='';updateSchoolCourses();setFilters();}return}const a=e.target.closest('[data-clear-academic]');if(a){const type=a.dataset.clearAcademic;state[type]='';$(type==='field'?'fieldSelect':'facultySelect').value='';setFilters();return}const b=e.target.closest('[data-remove-tag]');if(b){state.tags=state.tags.filter(t=>t!==b.dataset.removeTag);setFilters()}});$('clearFilters').addEventListener('click',()=>{state.query='';state.category='';state.field='';state.faculty='';state.schoolGroup='';state.schoolCourse='';state.track='';updateSchoolCourses();state.tags=[];state.favoriteOnly=false;$('searchInput').value='';$('categorySelect').value='';$('fieldSelect').value='';$('facultySelect').value='';$('tagSelect').value='';$('onlyFavorites').checked=false;setFilters()});$('cardMode').addEventListener('click',()=>{state.view='card';state.pageNumber=1;renderJobs()});$('listMode').addEventListener('click',()=>{state.view='list';state.pageNumber=1;renderJobs()});$('jobList').addEventListener('click',e=>{const tag=e.target.closest('[data-filter-tag]');if(tag){e.stopPropagation();toggleTagFilter(tag.dataset.filterTag);return}const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();const id=fav.dataset.fav;toggleFavorite(id);$('jobList').querySelector('[data-fav="'+id+'"]')?.focus({preventScroll:true});return}const item=e.target.closest('[data-job]');if(item)selectJob(item.dataset.job)});$('jobList').addEventListener('keydown',e=>{if(e.target.matches('[data-job]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectJob(e.target.dataset.job)}});$('pager').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;const max=pageCount(filtered().length);if(b.dataset.page==='prev')state.pageNumber=Math.max(1,state.pageNumber-1);else if(b.dataset.page==='next')state.pageNumber=Math.min(max,state.pageNumber+1);else{const n=Number($('pageInput')?.value);if(!Number.isInteger(n)||n<1||n>max){alert(`1〜${max}のページ番号を入力してください。`);return}state.pageNumber=n}renderJobs();scrollToResults()});$('detail').addEventListener('click',e=>{const course=e.target.closest('[data-school-course]');if(course){state.schoolCourse=course.dataset.schoolCourse;state.schoolGroup=COURSE_GROUP.get(state.schoolCourse)||'';updateSchoolCourses();closeModal('jobModal');setFilters();return}const tag=e.target.closest('[data-filter-tag]');if(tag){toggleTagFilter(tag.dataset.filterTag);return}const t=e.target.closest('[data-detail-tab]');if(t){state.tab=t.dataset.detailTab;renderDetail();$('detail').querySelector('[data-detail-tab].active')?.focus({preventScroll:true});return}const f=e.target.closest('[data-detail-fav]');if(f){toggleFavorite(f.dataset.detailFav);$('detail').querySelector('[data-detail-fav]')?.focus({preventScroll:true});return}if(e.target.closest('#detailCompare'))openCompare()});$('showDiagnosisResult').addEventListener('click',diagnosisResult);$('diagnosisOutput').addEventListener('click',e=>{const b=e.target.closest('[data-suggest]');if(!b)return;state.tags=[b.dataset.suggest];state.category='';state.query='';state.field='';state.faculty='';state.schoolGroup='';state.schoolCourse='';state.track='';$('fieldSelect').value='';$('facultySelect').value='';updateSchoolCourses();state.favoriteOnly=false;$('searchInput').value='';$('categorySelect').value='';$('onlyFavorites').checked=false;state.pageNumber=1;closeModal('diagnosisModal');showPage('explore')});$('comparePickers').addEventListener('change',e=>{const s=e.target.closest('[data-compare]');if(!s)return;const n=Number(s.dataset.compare);state.compare[n]=s.value;renderCompare()});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));document.querySelectorAll('.modal').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)closeModal(el.id)}));document.addEventListener('keydown',e=>{const top=modalStack[modalStack.length-1];if(!top)return;if(e.key==='Escape'){e.preventDefault();closeModal(top.id)}else if(e.key==='Tab'){const items=[...$(top.id).querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(x=>x.getClientRects().length&&!x.hidden);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ setFilterPanel(false);
+ $('srCategoryChips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;state.category=b.dataset.category;$('categorySelect').value=state.category;setFilters()});
+ $('srCategoryPrev').addEventListener('click',()=>{const e=$('srCategoryChips');e.scrollBy({left:-Math.max(180,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ $('srCategoryNext').addEventListener('click',()=>{const e=$('srCategoryChips');e.scrollBy({left:Math.max(180,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ $('srCategoryChips').addEventListener('scroll',srCategoryArrows,{passive:true});
+ window.addEventListener('resize',srCategoryArrows,{passive:true});
+ $('srClearAll').addEventListener('click',()=>$('clearFilters').click());
+ $('srApplyFilters').addEventListener('click',()=>setFilterPanel(false,true));
+ $('srFilterBackdrop').addEventListener('click',()=>setFilterPanel(false,true));
+ $('srCompareButton').addEventListener('click',openCompare);
+ $('srSavedOnly').addEventListener('click',()=>{state.favoriteOnly=!state.favoriteOnly;$('onlyFavorites').checked=state.favoriteOnly;setFilters()});
+ const srFilterResize=()=>{if(filtersOpen)setFilterPanel(false)};
+ if(srMobileFilters.addEventListener)srMobileFilters.addEventListener('change',srFilterResize);else srMobileFilters.addListener(srFilterResize);
+ document.addEventListener('keydown',e=>{
+  if(!filtersOpen||!srMobileFilters.matches||state.page!=='explore')return;
+  if(e.key==='Escape'){e.preventDefault();setFilterPanel(false,true)}
+  if(e.key==='Tab'){
+   const items=[...$('searchPanel').querySelectorAll('button,select,input')].filter(x=>!x.disabled&&x.getClientRects().length);
+   const first=items[0],last=items[items.length-1];
+   if(!items.includes(document.activeElement)||(e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first)?.focus()}
+  }
+ });
+ $('topCompare').addEventListener('click',openCompare);$('searchInput').addEventListener('input',e=>{state.query=e.target.value;setFilters()});$('categorySelect').addEventListener('change',e=>{state.category=e.target.value;setFilters()});$('tagSelect').addEventListener('change',e=>{if(e.target.value&&!state.tags.includes(e.target.value))state.tags.push(e.target.value);e.target.value='';setFilters()});$('fieldSelect').addEventListener('change',e=>{state.field=e.target.value;setFilters()});$('facultySelect').addEventListener('change',e=>{state.faculty=e.target.value;setFilters()});$('onlyFavorites').addEventListener('change',e=>{state.favoriteOnly=e.target.checked;setFilters()});$('activeTags').addEventListener('click',e=>{const simple=e.target.closest('[data-clear-simple]');if(simple){const k=simple.dataset.clearSimple;if(k==='query'){state.query='';$('searchInput').value=''}else if(k==='category'){state.category='';$('categorySelect').value=''}else if(k==='favoriteOnly'){state.favoriteOnly=false;$('onlyFavorites').checked=false}setFilters();return}const school=e.target.closest('[data-clear-school]');if(school){const k=school.dataset.clearSchool;if(['schoolGroup','schoolCourse','track'].includes(k)){state[k]='';if(k==='schoolGroup')state.schoolCourse='';updateSchoolCourses();setFilters();}return}const a=e.target.closest('[data-clear-academic]');if(a){const type=a.dataset.clearAcademic;state[type]='';$(type==='field'?'fieldSelect':'facultySelect').value='';setFilters();return}const b=e.target.closest('[data-remove-tag]');if(b){state.tags=state.tags.filter(t=>t!==b.dataset.removeTag);setFilters()}});$('clearFilters').addEventListener('click',()=>{state.query='';state.category='';state.field='';state.faculty='';state.schoolGroup='';state.schoolCourse='';state.track='';updateSchoolCourses();state.tags=[];state.favoriteOnly=false;$('searchInput').value='';$('categorySelect').value='';$('fieldSelect').value='';$('facultySelect').value='';$('tagSelect').value='';$('onlyFavorites').checked=false;setFilters()});$('cardMode').addEventListener('click',()=>{state.view='card';state.pageNumber=1;renderJobs()});$('listMode').addEventListener('click',()=>{state.view='list';state.pageNumber=1;renderJobs()});$('jobList').addEventListener('click',e=>{const tag=e.target.closest('[data-filter-tag]');if(tag){e.stopPropagation();toggleTagFilter(tag.dataset.filterTag);return}const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();const id=fav.dataset.fav;toggleFavorite(id);$('jobList').querySelector('[data-fav="'+id+'"]')?.focus({preventScroll:true});return}const item=e.target.closest('[data-job]');if(item)selectJob(item.dataset.job)});$('jobList').addEventListener('keydown',e=>{if(e.target.matches('[data-job]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectJob(e.target.dataset.job)}});$('pager').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;const max=pageCount(filtered().length);if(b.dataset.page==='prev')state.pageNumber=Math.max(1,state.pageNumber-1);else if(b.dataset.page==='next')state.pageNumber=Math.min(max,state.pageNumber+1);else{const n=Number($('pageInput')?.value);if(!Number.isInteger(n)||n<1||n>max){alert(`1〜${max}のページ番号を入力してください。`);return}state.pageNumber=n}renderJobs();scrollToResults()});$('detail').addEventListener('click',e=>{const course=e.target.closest('[data-school-course]');if(course){state.schoolCourse=course.dataset.schoolCourse;state.schoolGroup=COURSE_GROUP.get(state.schoolCourse)||'';updateSchoolCourses();closeModal('jobModal');setFilters();return}const tag=e.target.closest('[data-filter-tag]');if(tag){toggleTagFilter(tag.dataset.filterTag);return}const t=e.target.closest('[data-detail-tab]');if(t){state.tab=t.dataset.detailTab;renderDetail();$('detail').querySelector('[data-detail-tab].active')?.focus({preventScroll:true});return}const f=e.target.closest('[data-detail-fav]');if(f){toggleFavorite(f.dataset.detailFav);$('detail').querySelector('[data-detail-fav]')?.focus({preventScroll:true});return}if(e.target.closest('#detailCompare'))openCompare()});$('showDiagnosisResult').addEventListener('click',diagnosisResult);$('diagnosisOutput').addEventListener('click',e=>{const b=e.target.closest('[data-suggest]');if(!b)return;state.tags=[b.dataset.suggest];state.category='';state.query='';state.field='';state.faculty='';state.schoolGroup='';state.schoolCourse='';state.track='';$('fieldSelect').value='';$('facultySelect').value='';updateSchoolCourses();state.favoriteOnly=false;$('searchInput').value='';$('categorySelect').value='';$('onlyFavorites').checked=false;state.pageNumber=1;closeModal('diagnosisModal');showPage('explore')});$('comparePickers').addEventListener('change',e=>{const s=e.target.closest('[data-compare]');if(!s)return;const n=Number(s.dataset.compare);state.compare[n]=s.value;renderCompare()});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));document.querySelectorAll('.modal').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)closeModal(el.id)}));document.addEventListener('keydown',e=>{const top=modalStack[modalStack.length-1];if(!top)return;if(e.key==='Escape'){e.preventDefault();closeModal(top.id)}else if(e.key==='Tab'){const items=[...$(top.id).querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(x=>x.getClientRects().length&&!x.hidden);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 makeOptions();makeSchoolOptions();renderQuestions();saveFavorites();showPage('entry');
 // Deep links from static pages; all filters are validated against existing master options.
 const params=new URLSearchParams(location.search);

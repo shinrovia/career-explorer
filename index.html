@@ -85,7 +85,7 @@
     }
 </style>
 <!-- /SHINROVIA opening styles -->
-</head>
+<link rel="stylesheet" href="css/explore-discover.css?v=20270102-ui1"></head>
 <body>
     <!-- SHINROVIA opening: runs only on the first normal home visit in this tab session -->
     <script>
@@ -334,22 +334,32 @@
                 </div>
             </section>
             <section class="page hidden" id="explorePage">
-                <div class="page-top search-heading">
-                    <div>
-                        <p class="eyebrow">EXPLORE CAREERS</p>
-                        <h1>職業を探す</h1>
-                    </div>
-                    <div class="search-heading-actions">
-                        <button type="button" class="filter-toggle" id="filterToggle" aria-controls="searchPanel" aria-expanded="true">
-                            <span aria-hidden="true" class="filter-toggle-icon">≡</span>
-                            <span id="filterToggleLabel">検索・絞り込みを閉じる</span>
-                            <span id="filterCount" class="filter-count" hidden></span>
-                        </button>
-                        <button class="text-btn" type="button" data-back>← 最初の画面へ</button>
-                    </div>
+                <div class="page-top search-heading sr-explore-heading">
+                    <div><h1>職業を探す</h1><p class="muted">興味を手がかりに、未来の選択肢を広げよう。</p></div>
+                    <button class="text-btn" type="button" data-back>← 最初の画面へ</button>
                 </div>
-                <div class="explore-workspace" id="exploreWorkspace">
-                    <aside class="search-tools" id="searchPanel" aria-labelledby="filterTitle">
+                <div class="sr-explore-tools">
+                    <div class="sr-search-row">
+                        <label class="sr-keyword">
+                            <span class="sr-visually-hidden">キーワード検索</span>
+                            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+                            <input id="searchInput" type="search" placeholder="職業名・読み仮名・仕事内容" autocomplete="off">
+                        </label>
+                        <button type="button" class="filter-toggle" id="filterToggle" aria-controls="searchPanel" aria-expanded="false">
+                            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--ui-panel,var(--bg))"/><circle cx="15" cy="17" r="2" fill="var(--ui-panel,var(--bg))"/></svg>
+                            <span id="filterToggleLabel">絞り込み</span><span id="filterCount" class="filter-count" hidden></span>
+                        </button>
+                    </div>
+                    <div class="sr-category-row">
+                        <button id="srCategoryPrev" class="sr-category-arrow" type="button" aria-label="前のカテゴリへ">‹</button>
+                        <div id="srCategoryChips" class="sr-category-chips" role="group" aria-label="職業カテゴリ"></div>
+                        <button id="srCategoryNext" class="sr-category-arrow" type="button" aria-label="次のカテゴリへ">›</button>
+                    </div>
+                    <div class="sr-active-line"><div id="activeTags" class="active-tags" aria-label="選択中の検索条件"></div><button id="srClearAll" type="button" class="text-btn" hidden>すべてクリア</button></div>
+                </div>
+                <div class="explore-workspace filters-collapsed" id="exploreWorkspace">
+                    <div id="srFilterBackdrop" class="sr-filter-backdrop" hidden></div>
+                    <aside class="search-tools" id="searchPanel" aria-labelledby="filterTitle" hidden>
                         <div class="filter-panel-heading">
                             <h2 id="filterTitle">検索・絞り込み</h2>
                             <div class="filter-panel-actions">
@@ -357,20 +367,8 @@
                                 <button class="text-btn" id="closeFilters" type="button" aria-label="検索・絞り込みを閉じる">閉じる ×</button>
                             </div>
                         </div>
-                        <div class="keyword-search">
-                            <label class="field search-field" for="searchInput">
-                                キーワード検索
-                                <input id="searchInput" type="search" placeholder="職業名・読み仮名・仕事内容" autocomplete="off">
-                            </label>
-                            <p class="keyword-search-note">職業名・読み仮名・仕事内容から検索します。タグ・学問系統・学部系統は下のプルダウンから選んでください。学問25系統・学部19系統から選べます。職業詳細では元の具体的な名称も確認できます。</p>
-                        </div>
+                        <select id="categorySelect" hidden aria-label="カテゴリ"><option value="">すべてのカテゴリ</option></select>
                         <div class="filter-grid" aria-label="条件で絞り込む">
-                            <label class="field">
-                                カテゴリ
-                                <select id="categorySelect">
-                                    <option value="">すべてのカテゴリ</option>
-                                </select>
-                            </label>
                             <label class="field">
                                 検索タグ
                                 <select id="tagSelect">
@@ -418,11 +416,7 @@
                                 ☆ 気になる職業のみ
                             </label>
                         </div>
-                        <div class="filter-sub">
-                            <div id="activeTags" class="active-tags">
-                                <span class="muted">タグは選択されていません。</span>
-                            </div>
-                        </div>
+                        <button id="srApplyFilters" class="primary sr-apply-filters" type="button">結果を見る</button>
                     </aside>
                     <div class="explore-grid">
                         <div class="listing" id="listingPanel">
@@ -453,6 +447,11 @@
                             <nav class="pager" id="pager" aria-label="職業一覧ページ移動"></nav>
                         </div>
                     </div>
+                </div>
+                <div class="sr-compare-tray" id="srCompareTray" hidden>
+                    <div class="sr-compare-info"><strong id="srCompareCount"></strong><span id="srCompareHint"></span></div>
+                    <button type="button" id="srSavedOnly" class="sr-saved-only">保存済みを見る</button>
+                    <button type="button" id="srCompareButton" class="primary">比較する</button>
                 </div>
             </section>
         </main>
@@ -531,6 +530,6 @@
     <script defer src="js/compare.js?v=20261227-compare"></script>
     <script defer src="data/academic-fields.js?v=20261225-1"></script>
     <script defer src="data/faculty-fields.js?v=20261226-1"></script>
-    <script defer src="js/app.js?v=phase3"></script>
+    <script defer src="js/app.js?v=20270102-ui1"></script>
 <script defer src="data/search-index.js?v=phase7"></script><script defer src="js/search.js?v=phase10c"></script></body>
 </html>
