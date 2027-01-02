@@ -32,7 +32,7 @@
   {key:'story',title:'社会を支える職業の特集',short:'職業特集',url:'stories/'}
  ];
  const sections={subjects:'subject',challenges:'challenge',discover:'discover',stories:'story',careers:'career',academic:'learning',faculty:'learning'};
- const spa=[['entry','home'],['diagnosis','interest'],['learning','learning'],['explore','career']];
+ const spa=[['entry','home'],['diagnosis','interest'],['learning','learning'],['explore','career'],['saved','saved']];
  const url=path=>{
   if(base.protocol==='file:'&&(path===''||path.startsWith('?')))path='index.html'+path;
   else if(base.protocol==='file:'&&path.endsWith('/'))path+='index.html';
@@ -42,6 +42,16 @@
   const header=document.querySelector('.topbar'), main=document.querySelector('main'), footer=document.querySelector('footer');
   if(!header||!main||!footer||document.querySelector('.site-navigation'))return;
   const rootApp=!!document.getElementById('entryPage');
+  const iconPaths={home:'<path d="M3 10 12 3l9 7v10h-6v-6H9v6H3Z"/>',interest:'<path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="3"/>',learning:'<path d="M3 5h5a4 4 0 0 1 4 4v11a4 4 0 0 0-4-4H3ZM21 5h-5a4 4 0 0 0-4 4v11a4 4 0 0 1 4-4h5Z"/>',career:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5h8v2M3 13h18"/>',subject:'<path d="M4 5h16v14H4zM8 9h8m-8 4h5"/>',challenge:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',discover:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4Z"/>',story:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',saved:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>'};
+  const icon=key=>'<svg class="sr5-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(iconPaths[key]||'')+'</svg>';
+  const saveLink=header.querySelector('.header-link');
+  if(saveLink){
+   if(saveLink.tagName==='A')saveLink.href=url('?page=saved');
+   const count=saveLink.querySelector('[data-favorite-count],#savedCount');
+   const label=document.createElement('span');label.className='sr5-header-label';label.textContent='気になる職業';
+   saveLink.innerHTML=icon('saved');saveLink.append(label);if(count)saveLink.append(count);
+   saveLink.setAttribute('aria-label','気になる職業を整理する');
+  }
   const relative=location.pathname.startsWith(base.pathname)?location.pathname.slice(base.pathname.length):'';
   const kind=relative.split('/')[0];
   const staticSection=sections[kind]||'home';
@@ -56,7 +66,7 @@
   const navItems=[];
   function makeLink(item,short=false){
    const a=make('a','',short?item.short:item.title);a.href=url(item.url);a.dataset.siteRoute=item.key;
-   if(short)a.setAttribute('aria-label',item.title);
+   if(short){a.setAttribute('aria-label',item.title);a.insertAdjacentHTML('afterbegin',icon(item.key));}
    if(rootApp&&item.button)a.addEventListener('click',e=>{
     if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!window.CAREER_APP_READY)return;
     const button=document.getElementById(item.button);if(!button)return;
@@ -94,7 +104,8 @@
   layout.append(brand,group('自分に合った探し方',links.slice(0,3)),group('視野を広げる',links.slice(3)),group('一覧から探す',[
    {key:'directory-careers',title:'職業一覧',url:'careers/'},
    {key:'directory-academic',title:'学問一覧',url:'academic/'},
-   {key:'directory-faculty',title:'学部・学科一覧',url:'faculty/'}
+   {key:'directory-faculty',title:'学部・学科一覧',url:'faculty/'},
+   {key:'saved',title:'気になる職業',url:'?page=saved',button:'topCompare'}
   ]));
   footer.replaceChildren(layout,make('p','site-footer-note','掲載情報は進路探究の参考です。募集要件・資格制度等は最新の公式情報を確認してください。'));
   document.querySelector('.static-directory-links')?.remove();
@@ -107,7 +118,8 @@
    const current=rootApp?(spa.find(([id])=>!document.getElementById(id+'Page')?.classList.contains('hidden'))?.[1]||'home'):staticSection;
    document.body.dataset.siteSection=current;
    nav.hidden=current==='home';if(nav.hidden)setOpen(false);
-   const item=links.find(x=>x.key===current);
+   const item=current==='saved'?{title:'気になる職業'}:links.find(x=>x.key===current);
+   if(saveLink){if(current==='saved')saveLink.setAttribute('aria-current','page');else saveLink.removeAttribute('aria-current');}
    title.textContent=item?.title||'ホーム';
    for(const [key,a] of navItems){if(key===current)a.setAttribute('aria-current',rootApp||relative.replace(/index\.html$/,'').split('/').filter(Boolean).length<2?'page':'location');else a.removeAttribute('aria-current');}
    if(crumb){crumb.hidden=current==='home';crumb.lastElementChild.textContent=item?.title||'';}

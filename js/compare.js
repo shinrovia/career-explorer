@@ -22,13 +22,13 @@ function compareParagraph(value){
 let sr3CompareSection='all',sr3CompareMode=null;
 const sr3CompareMedia=window.matchMedia('(max-width: 760px)');
 function sr3CompareView(){return sr3CompareMode||(sr3CompareMedia.matches?'cards':'table')}
-function openCompare(){
+function openCompare(exactIds){
  if(state.favorites.length<2){
   if(state.page!=='explore')showPage('explore');
   alert('職業を2つ以上、☆ 気になる職業に登録してください。');return;
  }
- state.compare=state.compare.filter(id=>state.favorites.includes(id)).slice(0,3);
- for(const id of state.favorites)if(state.compare.length<3&&!state.compare.includes(id))state.compare.push(id);
+ if(Array.isArray(exactIds)){state.compare=[...new Set(exactIds)].filter(id=>state.favorites.includes(id)).slice(0,3);if(state.compare.length<2)return;}
+ else{state.compare=state.compare.filter(id=>state.favorites.includes(id)).slice(0,3);for(const id of state.favorites)if(state.compare.length<3&&!state.compare.includes(id))state.compare.push(id);}
  sr3CompareSection='all';sr3CompareMode=null;renderCompare();openModal('compareModal');$('compareContent').scrollTop=0;$('compareContent').scrollLeft=0;$('compareBody').scrollTop=0;
 }
 function renderCompare(){

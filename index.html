@@ -11,9 +11,9 @@
     <meta property="og:description" content="高校生のための職業図鑑・進路探究。1000職種を仕事内容、関連学問、学部・学科から探して比較できます。">
     <meta property="og:image" content="https://shinrovia.github.io/career-explorer/assets/job-map-logo.png">
     <meta property="og:type" content="website">
-    <script src="js/theme.js?v=phase12"></script>
+    <script src="js/theme.js?v=20270103-ui45"></script>
     <link rel="stylesheet" href="css/style.css?v=phase12">
-    <link rel="stylesheet" href="css/theme.css?v=phase12">
+    <link rel="stylesheet" href="css/theme.css?v=20270103-ui45">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#15223c">
@@ -85,7 +85,7 @@
     }
 </style>
 <!-- /SHINROVIA opening styles -->
-<link rel="stylesheet" href="css/explore-discover.css?v=20270102-ui1"><link rel="stylesheet" href="css/detail-compare.css?v=20270103-ui3"></head>
+<link rel="stylesheet" href="css/explore-discover.css?v=20270102-ui1"><link rel="stylesheet" href="css/detail-compare.css?v=20270103-ui3"><link rel="stylesheet" href="css/saved.css?v=20270103-ui45"></head>
 <body>
     <!-- SHINROVIA opening: runs only on the first normal home visit in this tab session -->
     <script>
@@ -169,7 +169,7 @@
                 <label class="theme-control"><select data-theme-select aria-label="画面の配色"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
                 <span class="count-badge" id="jobTotal">1000職種を掲載</span>
                 <button class="header-link" id="topCompare" type="button">
-                    ☆ 気になる職業 
+                    <span class="sr5-header-label">気になる職業</span>
                     <span id="savedCount">0</span>
                 </button>
             </div>
@@ -239,7 +239,7 @@
                             </span>
                         </a>
                     </div>
-                    <p class="entry-foot">職業を選び、「☆ 気になる職業」に登録すると、最大3職種を比較できます。</p>
+                    <p class="entry-foot">気になる職業を保存すると、メモを残したり最大3職種を比較したりできます。</p>
                 </div>
             </section>
             <section class="page hidden" id="learningPage" aria-labelledby="learningTitle">
@@ -454,6 +454,44 @@
                     <button type="button" id="srCompareButton" class="primary">比較する</button>
                 </div>
             </section>
+            <section class="page hidden" id="savedPage" aria-labelledby="savedTitle">
+                <div class="sr4-wrap">
+                    <div class="sr4-hero">
+                        <div><h1 id="savedTitle">気になる職業</h1><p>興味のある仕事を集めて、自分の進路を考えよう。</p></div>
+                        <button type="button" id="sr4Explore" class="primary">職業を探す</button>
+                    </div>
+                    <div class="sr4-stats" id="sr4Stats"></div>
+                    <div class="sr4-empty" id="sr4Empty" hidden>
+                        <div class="sr4-empty-icon" aria-hidden="true"></div><h2>未来の候補を、ここに。</h2>
+                        <p>職業一覧や詳細で気になる職業を保存すると、ここで整理・比較できます。</p>
+                        <button type="button" id="sr4Start" class="primary">職業を探す</button>
+                    </div>
+                    <div id="sr4Workspace" hidden>
+                        <div class="sr4-workspace-grid">
+                            <div class="sr4-main">
+                                <div class="sr4-list-head"><h2>保存した職業</h2><span id="sr4Result" aria-live="polite"></span></div>
+                                <div class="sr4-filters">
+                                    <label class="sr4-query"><span>職業名を検索</span><input id="sr4Query" type="search" placeholder="職業名・学問・タグ"></label>
+                                    <label><span>進路の整理</span><select id="sr4Status"><option value="">すべて</option><option value="interested">気になる</option><option value="research">調べている</option><option value="candidate">進路の候補</option></select></label>
+                                    <label><span>カテゴリ</span><select id="sr4Category"><option value="">すべて</option></select></label>
+                                    <label><span>並び順</span><select id="sr4Sort"><option value="recent">保存が新しい順</option><option value="name">五十音順</option><option value="status">候補を優先</option></select></label>
+                                </div>
+                                <div id="sr4Cards" class="sr4-cards"></div>
+                            </div>
+                            <aside class="sr4-side">
+                                <section class="sr4-insights" aria-labelledby="sr4InsightTitle"><h2 id="sr4InsightTitle">興味の傾向</h2><p>保存した職業に多い分野</p><div id="sr4Insights"></div></section>
+                                <section class="sr4-local"><h2>探究の記録</h2><p>保存・メモ・整理状況はこのブラウザに記録されます。端末間の同期はありません。</p><button type="button" id="sr4Export">記録をテキストで保存</button></section>
+                            </aside>
+                        </div>
+                        <div class="sr4-compare" id="sr4CompareTray" aria-label="比較する職業" hidden>
+                            <div><strong id="sr4CompareCount">比較する職業 0 / 3</strong><span id="sr4CompareNames">カードから2〜3職種を選択</span></div>
+                            <button type="button" id="sr4Clear" class="text-btn">選択解除</button>
+                            <button type="button" id="sr4Compare" class="primary" disabled>比較する</button>
+                        </div>
+                    </div>
+                    <p id="sr4Message" class="sr4-message" role="status" aria-live="polite"></p>
+                </div>
+            </section>
         </main>
         <nav class="static-directory-links" aria-label="個別ページ一覧"><a href="careers/">職業一覧</a><a href="academic/">学問一覧</a><a href="faculty/">学部・学科一覧</a></nav>
         <footer>SHINROVIA · 高校生のための進路探究サイト · 掲載情報は進路を考えるための参考です。募集要件・資格制度等は最新の公式情報を確認してください。</footer>
@@ -524,9 +562,10 @@
     <script defer src="data/jobs-data.js?v=20261225-1000-webp"></script>
     <script defer src="data/job-readings.js?v=20261225-1000-webp"></script>
     <script defer src="js/diagnosis.js?v=20261223-interest-step3"></script>
-    <script defer src="js/compare.js?v=20270103-ui3"></script>
+    <script defer src="js/compare.js?v=20270103-ui45"></script>
     <script defer src="data/academic-fields.js?v=20261225-1"></script>
     <script defer src="data/faculty-fields.js?v=20261226-1"></script>
-    <script defer src="js/app.js?v=20270103-ui3"></script>
+    <script defer src="js/saved.js?v=20270103-ui45"></script>
+    <script defer src="js/app.js?v=20270103-ui45"></script>
 <script defer src="data/search-index.js?v=phase7"></script><script defer src="js/search.js?v=phase10c"></script></body>
 </html>

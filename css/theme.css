@@ -491,3 +491,43 @@
 :root{--theme-translucent-surface:rgba(255,255,255,.94)}
 :root[data-theme="dark"] #jobModal #detail .detail-tags .detail-tag.active{color:#111c2c!important}
 :root[data-theme="dark"] .job-category,:root[data-theme="dark"] .related-category{color:var(--category-ink,var(--ink))}
+
+/* Phase 5: consistent shared controls on existing pages, preserving their content and layout. */
+:root{--ui-radius-card:20px;--ui-radius-control:12px;--ui-focus:#315efb;--sr5-accent:#315efb;--sr5-shadow:0 3px 16px #15223c0a}
+:root[data-theme="dark"]{--ui-focus:#a9baff;--sr5-accent:#a9baff;--sr5-shadow:0 3px 16px #0002}
+body[data-site-section="saved"]{--site-accent:#17458f;--site-tint:#eef3fc;--site-dark-accent:#a6c7ff;--site-dark-tint:#182d48;--site-header:#17458f}
+:root[data-theme="dark"] body[data-site-section="saved"]{--site-accent:var(--site-dark-accent);--site-tint:var(--site-dark-tint)}
+.sr5-icon{flex:none;vertical-align:middle;width:18px;height:18px}
+body[data-site-section] .topbar{border:1px solid var(--line);border-radius:18px;background:var(--ui-panel);box-shadow:var(--sr5-shadow);padding:12px clamp(12px,2vw,22px)}
+body[data-site-section] .topbar .brand{gap:10px}
+body[data-site-section] .topbar .brand b{font-size:19px;letter-spacing:.025em}
+body[data-site-section] .topbar .brand small{font-size:10px}
+body[data-site-section] .topbar .header-link{display:inline-flex;gap:6px;justify-content:center;align-items:center;background:var(--site-tint);color:var(--site-accent);font-size:13px;min-height:44px;text-decoration:none;font-weight:750;border:1px solid transparent;padding:8px 12px;border-radius:12px}
+body[data-site-section] .topbar .header-link[aria-current=page]{border-color:var(--ui-focus)}
+body[data-site-section] .topbar .header-link :is(#savedCount,[data-favorite-count]){color:var(--site-accent);background:var(--ui-panel);font-size:11px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;margin:0;padding:0 3px;font-variant-numeric:tabular-nums}
+body[data-site-section] .topbar .header-link .sr5-header-label{margin:0;white-space:nowrap}
+body[data-site-section] .topbar .theme-control select{min-height:44px;border-radius:12px;padding:8px 10px;font-size:12px;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
+body[data-site-section] .site-nav-links a{gap:6px;font-weight:650;border-radius:10px;min-height:44px}
+body[data-site-section] .site-nav-links a .sr5-icon{width:17px;height:17px;color:var(--site-accent)}
+body[data-site-section] .site-nav-links a[aria-current]{font-weight:750}
+body[data-site-section] .site-footer{border:1px solid var(--line);background:var(--ui-panel);border-radius:20px}
+body[data-site-section] .site-footer a:hover{color:var(--site-accent)}
+body[data-site-section] :is(.subject-card,.individual-card,.individual-directory a,.home-card,.study-card,.interest-card){border-radius:var(--ui-radius-card);box-shadow:none}
+body[data-site-section] :is(.subject-card,.individual-card) img{border-radius:0}
+body[data-site-section] :is(.subject-card,.individual-card,.home-card,.study-card) :is(h2,strong){letter-spacing:-.02em}
+body[data-site-section] :is(.subject-course,.individual-actions a,.individual-actions button,.individual-cta,.site-nav-toggle,.text-btn,.primary){border-radius:var(--ui-radius-control)}
+body[data-site-section] :is(.individual-actions a,.individual-actions button,.individual-cta,.primary,.site-nav-toggle){min-height:44px}
+body[data-site-section] .individual-main .breadcrumb{font-size:12px;line-height:1.65}
+body[data-site-section] .individual-main :is(.individual-section h2,.exploration-banner h1){letter-spacing:-.035em}
+body[data-site-section] #entryPage .home-card .home-card-body{gap:8px}
+body[data-site-section] #entryPage .home-card .home-card-arrow{display:grid;place-items:center}
+body[data-site-section] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--ui-focus);outline-offset:2px}
+body[data-site-section] :is(.primary,.header-link,.site-nav-links a,.home-card,.subject-card,.study-card,.individual-cta,.individual-actions button,.sr4-pick){transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+@media(hover:hover){body[data-site-section] :is(.home-card,.subject-card,.study-card,.individual-card):hover{box-shadow:0 6px 24px #15223c12;transform:translateY(-2px)}body[data-site-section] :is(.primary,.header-link,.individual-cta):hover{filter:brightness(.97)}}
+body[data-site-section] :is(.primary,.header-link,.individual-cta,.sr4-pick):active{transform:scale(.985)}
+@media(max-width:820px){body[data-site-section] .site-nav-links a{gap:4px;font-size:12px}body[data-site-section] .topbar .count-badge{display:none}}
+@media(max-width:500px){body[data-site-section] .topbar{padding:9px 10px;gap:7px;border-radius:15px}body[data-site-section] .topbar .brand{gap:6px;flex:0 1 auto}body[data-site-section] .topbar .brand-logo{width:32px;height:32px}body[data-site-section] .topbar .brand b{font-size:15px;letter-spacing:.01em}body[data-site-section] .topbar .brand small{display:none}body[data-site-section] .topbar .topright{gap:5px;flex:1 1 auto;justify-content:flex-end;margin:0}body[data-site-section] .topbar .header-link{padding:6px 8px;gap:4px;font-size:11px}body[data-site-section] .topbar .theme-control select{padding:6px;font-size:11px}body[data-site-section] .topbar .header-link .sr5-icon{width:16px;height:16px}}
+@media(max-width:360px){body[data-site-section] .topbar .brand b{font-size:14px}body[data-site-section] .topbar .header-link .sr5-header-label{font-size:10px}}
+@media(prefers-reduced-motion:reduce){body[data-site-section] :is(.primary,.header-link,.site-nav-links a,.home-card,.subject-card,.study-card,.individual-card,.individual-cta,.individual-actions button,.sr4-pick){transition:none;transform:none!important}}
+#explorePage .star .sr3-icon{width:20px;height:20px;pointer-events:none;display:block}
+#explorePage .star.on .sr3-icon{fill:currentColor}
