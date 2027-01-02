@@ -11,7 +11,7 @@
     <meta property="og:description" content="高校生のための職業図鑑・進路探究。1000職種を仕事内容、関連学問、学部・学科から探して比較できます。">
     <meta property="og:image" content="https://shinrovia.github.io/career-explorer/assets/job-map-logo.png">
     <meta property="og:type" content="website">
-    <script src="js/theme.js?v=20270103-ui45"></script>
+    <script src="js/theme.js?v=20270103-concept"></script>
     <link rel="stylesheet" href="css/style.css?v=phase12">
     <link rel="stylesheet" href="css/theme.css?v=20270103-ui45">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
@@ -63,11 +63,20 @@
         transition: opacity 250ms ease; filter: drop-shadow(0 8px 22px rgba(0,0,0,.22));
     }
     #shinrovia-opening .intro-logo.is-loaded { opacity: 1; }
+    #shinrovia-opening .intro-copy {
+        display: flex; flex-direction: column; align-items: center;
+        gap: clamp(8px, 1.2vw, 13px);
+    }
     #shinrovia-opening .intro-name {
         color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
         font-size: clamp(28px, 6vw, 68px); font-weight: 650; line-height: 1.1;
         letter-spacing: .105em; padding-left: .105em; white-space: nowrap;
         text-shadow: 0 3px 20px rgba(0,0,0,.3);
+    }
+    #shinrovia-opening .intro-concept {
+        color: #fff; font-size: clamp(14px, 2vw, 22px); font-weight: 500;
+        line-height: 1.55; letter-spacing: .045em; white-space: nowrap;
+        text-shadow: 0 2px 12px rgba(0,0,0,.65);
     }
     #shinrovia-opening .intro-skip {
         position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
@@ -101,12 +110,12 @@
 
         const overlay = document.createElement('dialog');
         overlay.id = 'shinrovia-opening';
-        overlay.setAttribute('aria-label', 'SHINROVIA オープニング');
+        overlay.setAttribute('aria-label', 'SHINROVIA オープニング — 仕事を知る、未来を見つける。');
         overlay.innerHTML = '<button class="intro-btn" type="button" aria-label="オープニングをスキップ">' +
             '<img class="intro-photo" alt="" decoding="async" fetchpriority="high">' +
             '<span class="intro-shade" aria-hidden="true"></span>' +
             '<span class="intro-brand" aria-hidden="true"><img class="intro-logo" alt="" width="512" height="512" decoding="async">' +
-            '<span class="intro-name">SHINROVIA</span></span><span class="intro-skip" aria-hidden="true">スキップ</span></button>';
+            '<span class="intro-copy"><span class="intro-name">SHINROVIA</span><span class="intro-concept">仕事を知る、未来を見つける。</span></span></span><span class="intro-skip" aria-hidden="true">スキップ</span></button>';
         const btn = overlay.querySelector('button');
         const loadImage = (selector, src) => {
             const img = overlay.querySelector(selector);
@@ -162,7 +171,7 @@
                 <img class="brand-logo" src="assets/job-map-logo.png" alt="" width="40" height="40" decoding="async">
                 <span>
                     <b>SHINROVIA</b>
-                    <small>仕事を知る、学びを見つける。</small>
+                    <small>仕事を知る、未来を見つける。</small>
                 </span>
             </button>
             <div class="topright">

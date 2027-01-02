@@ -57,7 +57,7 @@
   const staticSection=sections[kind]||'home';
   const detailCareer=!rootApp&&kind==='careers'&&relative.replace(/index\.html$/,'').split('/').filter(Boolean).length>1;
   const make=(tag,cls,label)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(label)el.textContent=label;return el;};
-  const slogan=header.querySelector('.brand small');if(slogan)slogan.textContent='仕事を知る、学びを見つける。';
+  const slogan=header.querySelector('.brand small');if(slogan)slogan.textContent='仕事を知る、未来を見つける。';
   const nav=make('nav','site-navigation');nav.classList.toggle('site-nav-compact',detailCareer);nav.hidden=true;nav.setAttribute('aria-label','サイト内の探し方');
   const toggle=make('button','site-nav-toggle',detailCareer?'探し方メニュー':'メニュー');toggle.type='button';toggle.setAttribute('aria-controls','siteNavLinks');toggle.setAttribute('aria-expanded','false');
   const menu=make('div','site-nav-links');menu.id='siteNavLinks';
@@ -99,7 +99,7 @@
   footer.classList.add('site-footer');
   const layout=make('div','site-footer-layout'), brand=make('div','site-footer-brand');
   const brandLink=make('a','','SHINROVIA');brandLink.href=url('');
-  brand.append(brandLink,make('p','','仕事を知る、学びを見つける。'),make('small','','高校生のための進路探究サイト'));
+  brand.append(brandLink,make('p','','仕事を知る、未来を見つける。'),make('small','','高校生のための進路探究サイト'));
   const group=(label,items)=>{const box=make('div','site-footer-group'), heading=make('p','site-footer-heading',label);box.append(heading);for(const item of items)box.append(makeLink(item));return box;};
   layout.append(brand,group('自分に合った探し方',links.slice(0,3)),group('視野を広げる',links.slice(3)),group('一覧から探す',[
    {key:'directory-careers',title:'職業一覧',url:'careers/'},
